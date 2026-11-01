@@ -1,3 +1,4 @@
+🇫🇷 [Lire en français](README.fr.md)
 # Acoustic emission source localization in concrete (TDOA triangulation)
 
 Localization of microcracking events in a concrete prism loaded to failure, from acoustic emission (AE) recorded by a six-sensor piezoelectric array. Python implementation of an analytical 3D triangulation for a cuboid sensor network.
