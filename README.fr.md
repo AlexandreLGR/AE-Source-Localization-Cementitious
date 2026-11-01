@@ -1,0 +1,77 @@
+🇬🇧 [Read in English](README.md)
+# Localisation de sources d'émission acoustique dans le béton (triangulation TDOA)
+
+Localisation d'événements de micro-fissuration d'un prisme de béton chargé jusqu'à la rupture, à partir de l'émission acoustique (EA) enregistrée par un réseau de six capteurs piézoélectriques. Implémentation Python d'une triangulation analytique 3D pour un réseau de capteurs cuboïde.
+
+> Projet de recherche de Master (M1 Acoustique et Vibrations, Le Mans Université). Encadrants : `[noms, avec leur accord]`.
+
+## Problème
+Les micro-fissures du béton libèrent des ondes élastiques. Peut-on retrouver leur position à partir des différences de temps d'arrivée, avec un algorithme transparent et entièrement maîtrisé, plutôt qu'un logiciel propriétaire en boîte noire ?
+
+## Contexte physique
+- Le béton est hétérogène (granulats, pâte de ciment, zones de transition, pores) : les ondes y sont dispersives, atténuées et diffusées au-delà de quelques centimètres.
+- L'EA est passive : les capteurs enregistrent seulement les ondes émises lorsque l'éprouvette est chargée.
+- Les temps d'arrivée sur plusieurs capteurs, avec une vitesse de propagation, contraignent la position de la source. L'hypothèse de vitesse est la première source d'incertitude.
+
+## Modèle mathématique
+Pour une source en (x, y, z) et un capteur i en (x_i, y_i, z_i) :
+
+$$\sqrt{(x_i-x)^2+(y_i-y)^2+(z_i-z)^2}=v\,(t_i-t_0)$$
+
+En prenant le premier capteur touché comme référence et en soustrayant les équations, on élimine l'instant d'émission inconnu t_0. Le système est résolu analytiquement pour un réseau cuboïde d'après Dong et al. (2015), dérivé en calcul symbolique avec SymPy (voir `src/tdoa_solver.py`). Vitesse : `[mesurée : comment / supposée : 3500 m/s]`.
+
+## Données
+- Éprouvette B22 : prisme de béton de 20,4 × 4,0 × 4,0 cm (CEM II, E/C = 0,5, granulats siliceux roulés 4–16 mm, sable 0/4 mm).
+- Chargement : `[flexion trois points / compression uniaxiale]`, presse hydraulique, rupture à 1800 N.
+- Capteurs : 6 × Micro80 (Mistras), 200–900 kHz, couplant Salol, placés à 1 ou 3 cm des bords sur les faces avant et arrière.
+- Acquisition : système Mistras, seuil 40 dB, durée de hit jusqu'à 102,4 µs, fréquence d'échantillonnage `[VALEUR VÉRIFIÉE]`.
+- Événements : `[N]` hits, `[N]` événements localisés (6 capteurs : `[N]`, 5 capteurs : `[N]`, 4 capteurs : `[N]`).
+- Disponibilité des données : voir `data/README.md` `[données brutes publiées / non publiées : raison]`.
+
+## Traitement du signal
+1. Export des hits (`.pridb`/`.tradb` convertis dans Mistras) et chargement en Python.
+2. Regroupement des hits d'un même événement : fenêtre de ±1 ms, puis tri selon le nombre de capteurs touchés (6, 5, 4 ; moins de 4 rejetés).
+3. Différences de temps d'arrivée : `[méthode : franchissement de seuil Mistras / intercorrélation]`.
+4. Triangulation et score de qualité par événement.
+
+## Extraction de caractéristiques
+Les paramètres classiques d'EA ont été calculés par hit (amplitude, durée, temps de montée, énergie, fréquence moyenne, RA = temps de montée / amplitude). Des diagrammes RA–fréquence moyenne et une transformée en ondelettes continues séparent les événements de type frottement/cisaillement de ceux de type traction. Ils appuient l'interprétation, mais ne servent pas à la localisation.
+
+## Validation
+- **Score de qualité :** écart entre les différences de temps d'arrivée mesurées et celles prédites par le modèle géométrique, en `[unité]` ; plus il est faible, plus la solution est cohérente.
+- **Comparaison post-essai :** la fissure observée après l'essai se trouve à 10,1 cm (face inférieure) et 11,2 cm (face supérieure) le long de l'éprouvette. Les événements localisés sont comparés à cette fissure dans `[figure / tableau]`.
+
+## Résultats
+- Les événements localisés se regroupent autour de la zone de fracture observée `[écart à la fissure observée, en mm/cm, repère précisé]`.
+- Utiliser aussi les événements à 4 et 5 capteurs, en plus des événements à 6 capteurs, révèle des sources internes que le seul jeu à 6 capteurs manque.
+- Dispersion basée sur les résidus : `[valeur ± ..., ce qu'elle mesure]` (ce n'est pas une précision par rapport à une vérité terrain).
+
+![Localisation, événements à 6 capteurs](figures/localization_6_sensors.png)
+![Localisation, tous événements](figures/localization_all.png)
+
+## Limites
+- Une seule éprouvette analysée (B22), pas de statistiques sur plusieurs éprouvettes.
+- Pas de positions de sources connues (pas de calibration Hsu-Nielsen) : la précision est déduite des résidus et d'une observation post-essai.
+- Vitesse de propagation `[supposée/mesurée]` ; le béton est hétérogène et dispersif, donc une vitesse unique est une approximation.
+- Une résolution temporelle d'environ 1 µs correspond à environ 3,5 mm à 3500 m/s.
+- Repère et unités : `[repère précisé ici]`.
+
+## Ce que ce projet ne fait pas
+Pas de beamforming sur ces données, pas de machine learning. La méthode est volontairement analytique.
+
+## Pertinence industrielle
+Surveillance passive de structures en béton (génie civil, nucléaire, aéronautique), où un algorithme de localisation transparent peut être validé, audité et intégré à une chaîne de surveillance, contrairement à un logiciel propriétaire.
+
+## Travaux futurs
+- Calibration de la vitesse avec des sources Hsu-Nielsen, pour obtenir une erreur par rapport à une vérité terrain.
+- Traitement probabiliste (bayésien) des incertitudes sur les temps d'arrivée et la vitesse.
+- Machine learning seulement s'il bat la méthode analytique sur une éprouvette de test : robustesse au pointé, moins de fausses localisations.
+
+## Dépôt et reproductibilité
+`pip install -r requirements.txt`, puis `python -m src.run_localization --input data/...` `[à adapter au vrai point d'entrée]`.
+
+## Références
+Dong et al. (2015), Trans. Nonferrous Met. Soc. China 25(1), 293-302. Grosse et Ohtsu (2008), *Acoustic Emission Testing*. Liste complète dans `docs/report.pdf`.
+
+## Auteur
+Alexandre Laguerre. LinkedIn : `[URL]`
