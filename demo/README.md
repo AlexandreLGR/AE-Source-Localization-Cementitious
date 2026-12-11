@@ -22,6 +22,8 @@ python -m demo.run
 
 ![2D demo on simulated data](demo_2d.png)
 
+![2D demo: position error versus arrival-time noise](demo_2d_noise.png)
+
 The error printed by the demo says nothing about the accuracy of the research work.
 
 ---
@@ -47,5 +49,7 @@ python -m demo.run
 ![Démo 2D sur données simulées, animée](demo_2d.gif)
 
 ![Démo 2D sur données simulées](demo_2d.png)
+
+![Démo 2D : erreur de position selon le bruit](demo_2d_noise.png)
 
 L'erreur affichée par la démo ne dit rien de la précision du travail de recherche.

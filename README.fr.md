@@ -1,5 +1,7 @@
 🇬🇧 [Read in English](README.md)
 
+[![demo](https://github.com/AlexandreLGR/AE-Source-Localization-Concrete/actions/workflows/demo.yml/badge.svg)](https://github.com/AlexandreLGR/AE-Source-Localization-Concrete/actions/workflows/demo.yml)
+
 # Localisation de sources d'émission acoustique dans le béton (TDOA)
 
 > ⚠️ **Le code, la démo, le GIF et la figure publics sont volontairement en 2D, pour protéger le travail de recherche, qui est en 3D.**
@@ -89,6 +91,10 @@ Le code de recherche 3D n'est pas publié. [`src/`](src/README.md) suit la même
 
 ![Démo 2D sur données simulées : positions réelles et estimées](demo/demo_2d.png)
 
+Évolution de l'erreur de position avec le bruit sur les temps (démo 2D, 300 sources simulées par niveau) :
+
+![Démo 2D : erreur de position selon le bruit sur les temps d'arrivée](demo/demo_2d_noise.png)
+
 ## Travaux futurs
 - Calibrer avec des cassures de mine (Hsu-Nielsen) pour mesurer l'erreur réelle.
 - Mesurer les positions des capteurs et la vitesse sur l'éprouvette.
@@ -102,4 +108,6 @@ Grosse et Ohtsu (2008), *Acoustic Emission Testing*, Springer.
 Le retravail du code et des résultats en 2026 a été fait avec l'assistance d'une IA (Claude).
 
 ## Auteur
-Alexandre Laguerre
+Alexandre Laguerre · [LinkedIn](https://www.linkedin.com/in/alexandrelaguerre/)
+
+© 2026 Alexandre Laguerre. Tous droits réservés : aucune réutilisation sans autorisation écrite.

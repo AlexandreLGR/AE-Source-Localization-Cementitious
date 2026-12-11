@@ -1,5 +1,7 @@
 🇫🇷 [Lire en français](README.fr.md)
 
+[![demo](https://github.com/AlexandreLGR/AE-Source-Localization-Concrete/actions/workflows/demo.yml/badge.svg)](https://github.com/AlexandreLGR/AE-Source-Localization-Concrete/actions/workflows/demo.yml)
+
 # Acoustic emission source localization in concrete (TDOA)
 
 > ⚠️ **The public code, demo, GIF and figure are deliberately in 2D, to protect the research work, which is in 3D.**
@@ -89,6 +91,10 @@ The 3D research code is not published. [`src/`](src/README.md) follows the same 
 
 ![2D demo on simulated data: true and estimated positions](demo/demo_2d.png)
 
+How the position error grows with timing noise (2D demo, 300 simulated sources per level):
+
+![2D demo: position error versus arrival-time noise](demo/demo_2d_noise.png)
+
 ## Future work
 - Calibrate with pencil-lead (Hsu-Nielsen) breaks to measure the actual error.
 - Measure the sensor positions and the wave velocity on the specimen.
@@ -102,4 +108,6 @@ Grosse & Ohtsu (2008), *Acoustic Emission Testing*, Springer.
 The 2026 rework of the code and results was done with the assistance of an AI (Claude).
 
 ## Author
-Alexandre Laguerre
+Alexandre Laguerre · [LinkedIn](https://www.linkedin.com/in/alexandrelaguerre/)
+
+© 2026 Alexandre Laguerre. All rights reserved: no reuse without written permission.

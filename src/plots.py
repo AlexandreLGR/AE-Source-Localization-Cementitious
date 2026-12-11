@@ -47,3 +47,15 @@ def animate_localization(sources, found, scores, path):
 
     FuncAnimation(fig, frame, frames=len(sources) + 8).save(path, writer=PillowWriter(fps=4), dpi=90)
     plt.close(fig)
+
+
+def plot_error_vs_noise(noise_levels, median, high, path):
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    ax.plot(noise_levels, median, "o-", label="median")
+    ax.plot(noise_levels, high, "s--", label="95th percentile")
+    ax.set(xlabel="arrival-time noise, standard deviation (µs)", ylabel="position error (mm)")
+    ax.set_title("2D DEMO - simulated data, not research results")
+    ax.grid(alpha=0.3)
+    ax.legend()
+    fig.savefig(path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
