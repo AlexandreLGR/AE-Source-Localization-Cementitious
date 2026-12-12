@@ -4,13 +4,17 @@
 
 # Acoustic emission source localization in concrete (TDOA)
 
-> ⚠️ **The public code, demo, GIF and figure are deliberately in 2D, to protect the research work, which is in 3D.**
+> ⚠️ **The public code and demo are deliberately in 2D, to protect the research work, which is in 3D. The 3D animation below uses synthetic data only.**
 >
 > **Research results reworked in 2026 with new code.** Accuracy has not been measured against sources at known positions.
 
 ![2D demo on simulated data, not research results](demo/demo_2d.gif)
 
 *2D demo, simulated data. These are not the results of the research work.*
+
+![Synthetic 3D animation: simulated crack, 6 sensors](demo/demo_3d_simulated.gif)
+
+*Synthetic 3D animation: random simulated sources, generic sensor layout. Not research data, and the 3D code is not published.*
 
 | | Research work | Public demo |
 |---|---|---|

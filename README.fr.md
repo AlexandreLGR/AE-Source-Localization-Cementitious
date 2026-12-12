@@ -4,13 +4,17 @@
 
 # Localisation de sources d'émission acoustique dans le béton (TDOA)
 
-> ⚠️ **Le code, la démo, le GIF et la figure publics sont volontairement en 2D, pour protéger le travail de recherche, qui est en 3D.**
+> ⚠️ **Le code et la démo publics sont volontairement en 2D, pour protéger le travail de recherche, qui est en 3D. L'animation 3D ci-dessous utilise uniquement des données synthétiques.**
 >
 > **Résultats de recherche retravaillés en 2026 avec un nouveau code.** L'exactitude n'a pas été mesurée sur des sources à position connue.
 
 ![Démo 2D sur données simulées, pas des résultats de recherche](demo/demo_2d.gif)
 
 *Démo 2D, données simulées. Ce ne sont pas les résultats du travail de recherche.*
+
+![Animation 3D synthétique : fissure simulée, 6 capteurs](demo/demo_3d_simulated.gif)
+
+*Animation 3D synthétique : sources simulées au hasard, disposition de capteurs générique. Ce ne sont pas des données de recherche, et le code 3D n'est pas publié.*
 
 | | Travail de recherche | Démo publique |
 |---|---|---|
