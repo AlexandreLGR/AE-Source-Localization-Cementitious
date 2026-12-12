@@ -108,9 +108,6 @@ Le code de recherche 3D n'est pas publié. [`src/`](src/README.md) suit la même
 ## Références
 Grosse et Ohtsu (2008), *Acoustic Emission Testing*, Springer.
 
-## Assistance par IA
-Le retravail du code et des résultats en 2026 a été fait avec l'assistance d'une IA (Claude).
-
 ## Auteur
 Alexandre Laguerre · [LinkedIn](https://www.linkedin.com/in/alexandrelaguerre/)
 

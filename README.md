@@ -108,9 +108,6 @@ How the position error grows with timing noise (2D demo, 300 simulated sources p
 ## References
 Grosse & Ohtsu (2008), *Acoustic Emission Testing*, Springer.
 
-## AI assistance
-The 2026 rework of the code and results was done with the assistance of an AI (Claude).
-
 ## Author
 Alexandre Laguerre · [LinkedIn](https://www.linkedin.com/in/alexandrelaguerre/)
 
