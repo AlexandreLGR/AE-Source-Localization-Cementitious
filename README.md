@@ -2,64 +2,64 @@
 
 [![demo](https://github.com/AlexandreLGR/AE-Source-Localization-Concrete/actions/workflows/demo.yml/badge.svg)](https://github.com/AlexandreLGR/AE-Source-Localization-Concrete/actions/workflows/demo.yml)
 
-# Acoustic emission source localization in concrete (TDOA)
+# Locating acoustic emission sources in a cementitious composite (TDOA)
 
-> ⚠️ **The public code and demo are deliberately in 2D, to protect the research work, which is in 3D. The 3D animation below uses synthetic data only.**
+> ⚠️ The code and demo presented here are in 2D. That is on purpose: the research work is in 3D and is not released. The 3D animation below only contains synthetic data.
 >
-> **Research results reworked in 2026 with new code.** Accuracy has not been measured against sources at known positions.
+> The results were reworked in 2026 with new code. Their accuracy could not be measured, for lack of sources at known positions.
 
 ![2D demo on simulated data, not research results](demo/demo_2d.gif)
 
-*2D demo, simulated data. These are not the results of the research work.*
+*The 2D demo, on simulated data. These are not the research results.*
 
 ![Synthetic 3D animation: simulated crack, 6 sensors](demo/demo_3d_simulated.gif)
 
-*Synthetic 3D animation: random simulated sources, generic sensor layout. Not research data, and the 3D code is not published.*
+*A 3D animation as an illustration: the sources are drawn at random and the sensor layout is generic. No research data, and the 3D code is not published.*
+
+Here is what sets the two apart:
 
 | | Research work | Public demo |
 |---|---|---|
-| Geometry | **3D**, prismatic specimen, 6 sensors | 2D plate, 4 sensors |
-| Data | **Real test**, specimen loaded to failure | Simulated |
-| Localization | **3D least squares with channel delay correction, velocity estimated from the data, quality classes** | Generic least squares |
-| AE analysis | **Hit parameters, RA–average frequency plane, wavelet transform** | None |
+| Geometry | 3D, prismatic specimen, 6 sensors | 2D plate, 4 sensors |
+| Data | A real test, taken to failure | Simulated |
+| Localization | 3D least squares, channel delays corrected, velocity estimated from the data, quality classes | Generic least squares |
+| AE analysis | Hit parameters, RA–average frequency plane, wavelet transform | None |
 
-> Master's research project (M1 Acoustics and Vibration, Le Mans Université). Test in 2025, results reworked in 2026.
+> This is a Master's research project (M1 Acoustics and Vibration, Le Mans Université). The test was run in 2025.
 
 ## At a glance
 | | |
 |---|---|
-| Problem | Locate acoustic emission sources in a cementitious specimen from arrival-time differences, with a transparent algorithm |
+| Problem | Find where waves start inside a cementitious specimen, from the differences in their arrival times |
 | Method | Hit grouping, delay correction, 3D multilateration, quality classification |
-| Main result | 990 sources located; late-test activity concentrates where the crack was observed |
-| Skills shown | Acoustic emission, signal analysis, wave propagation in heterogeneous media, inverse problems, quality assessment |
+| Main result | 990 sources located. Late in the test, activity concentrates where the crack was observed |
+| Skills involved | Acoustic emission, signal analysis, wave propagation in heterogeneous media, inverse problems, quality assessment |
 
 ## Problem
-Damage in a cementitious material releases elastic waves. Can the position of their sources be recovered from arrival-time differences with a fully controlled algorithm, and how far can each position be trusted?
+When a cementitious material gets damaged, it releases small elastic waves. The question is whether their starting point can be recovered from arrival-time differences, with an algorithm that is fully understood from end to end, and above all how far each position can be trusted.
 
 ## Physical background
-- The material is heterogeneous (aggregates, cement paste, interfacial zones, pores): waves are dispersive, attenuated and scattered.
-- Acoustic emission is passive: the sensors only record waves emitted when the specimen is loaded.
-- Wavelengths are comparable to the 40 mm section, so a straight path at a single velocity is an approximation.
+This material is anything but uniform: aggregates, cement paste, interfacial zones and pores disperse, attenuate and scatter the waves. Acoustic emission is passive, so the sensors only listen to what the specimen emits under load. Wavelengths are of the same order as the 40 mm section, which means that assuming a straight path at a single velocity remains an approximation.
 
 ## Mathematical model
-For a source at position p, emitting at time t_e, and sensor i at s_i:
+For a source at position p, emitting at time t_e, and a sensor i placed at s_i:
 
 $$\lVert \mathbf{s}_i - \mathbf{p} \rVert = v\,(t_i - t_e)$$
 
-There are four unknowns (x, y, z, t_e). Six or five sensors leave redundancy to check a solution; with four sensors the residual is zero by construction and says nothing about quality.
+There are four unknowns (x, y, z, t_e). With five or six sensors, there is some slack left to check the solution. With four, the residual is zero by construction and says nothing about quality.
 
 ## Data
-- Specimen B22: 20 × 4 × 4 cm prism, cementitious composite (not pure concrete).
-- Loading: three-point bending to failure, maximum load 1800 N.
-- Sensors: 6 × Micro80 (Mistras), three on the front face and three on the back face.
+- Specimen B22: a 20 × 4 × 4 cm prism of cementitious composite (not pure concrete).
+- Three-point bending to failure, with a maximum load of 1800 N.
+- Six Micro80 sensors (Mistras), three on the front face and three on the back face.
 - Waveforms sampled at 1 MHz. The raw data are not in this repository.
 
 ## Signal processing
 1. Hits are grouped into events seen by 4, 5 or 6 sensors.
-2. The systematic trigger delay of each channel is estimated from the data and corrected.
-3. The effective wave velocity is estimated from the data: about 2500 m/s, sensitive to the settings (2400 to 3400 m/s).
-4. Each source is located by least squares from several starting points, inside the specimen.
-5. Each source receives a quality class from several consistency indicators.
+2. Each channel triggers with its own delay. It is estimated from the data, then corrected.
+3. The wave velocity is also estimated from the data: about 2500 m/s, though it moves with the settings (2400 to 3400 m/s).
+4. Each source is located by least squares, from several starting points, inside the specimen.
+5. Each source gets a quality class based on several consistency indicators.
 
 ## Results
 | Events | Count |
@@ -70,40 +70,38 @@ There are four unknowns (x, y, z, t_e). Six or five sensors leave redundancy to 
 | Class B, correct | 16 |
 | Class C, doubtful | 943 |
 
-- Early activity spreads over x ≈ 7.5 to 11.6 cm and narrows to x ≈ 10.1 to 10.7 cm at the end of the test.
-- The crack seen on photographs lies at about 10.3 to 10.8 cm.
-- Estimated precision of class A and B sources: about 1 to 2 cm.
+Early in the test, activity spreads over x ≈ 7.5 to 11.6 cm. It then narrows to x ≈ 10.1 to 10.7 cm. On the photographs, the crack lies at about 10.3 to 10.8 cm. For class A and B sources, the precision is estimated at about 1 to 2 cm.
 
 ## Validation
-The agreement with the crack is a consistency check, not an independent validation: the settings were tuned on this specimen and no source at a known position was recorded.
+The match with the crack is reassuring, but it is not an independent validation. The settings were tuned on this very specimen, and no source at a known position was recorded.
 
 ## Limitations
-- Single specimen, no statistics.
-- Most sources are classed doubtful.
-- Height is poorly determined, because of where the sensors are.
-- Sensor positions come from a sketch of the setup and were not all measured again.
-- No force curve synchronised with the acoustic emission.
+- A single specimen, so no statistics.
+- The vast majority of sources are classed doubtful.
+- Height is poorly determined because of where the sensors are.
+- Their positions come from a sketch of the setup and were not all measured again.
+- The force curve is not synchronised with the acoustic emission.
 
 ## What this project does not do
-No beamforming, no machine learning. It is not a new method: it implements established methods and assesses their limits on real data.
+There is no beamforming and no machine learning, and the method is nothing new. The aim is to apply known methods and observe where they reach their limits on real data.
 
 ## Industrial relevance
-Acoustic emission localization is used to monitor concrete structures. This project does **not** demonstrate that capability: it is a study on one laboratory specimen.
+Acoustic emission localization is used to monitor concrete structures. This study of one laboratory specimen does **not** demonstrate that capability.
 
 ## Code
-The 3D research code is not published. [`src/`](src/README.md) follows the same pipeline in a **2D demo version** ([how to run it](demo/README.md)).
+The 3D research code is not published. [`src/`](src/README.md) follows the same pipeline as a **2D demo version** ([how to run it](demo/README.md)).
 
 ![2D demo on simulated data: true and estimated positions](demo/demo_2d.png)
 
-How the position error grows with timing noise (2D demo, 300 simulated sources per level):
+Here is how the position error grows with timing noise (2D demo, 300 simulated sources per level):
 
 ![2D demo: position error versus arrival-time noise](demo/demo_2d_noise.png)
 
 ## Future work
-- Calibrate with pencil-lead (Hsu-Nielsen) breaks to measure the actual error.
+- Calibrate with pencil-lead (Hsu-Nielsen) breaks, to finally measure the actual error.
 - Measure the sensor positions and the wave velocity on the specimen.
 - Pick arrivals again on the waveforms.
-- Synchronise force and acoustic emission, and test several specimens.
+- Synchronise force and acoustic emission, then test several specimens.
 
 ## References
 Grosse & Ohtsu (2008), *Acoustic Emission Testing*, Springer.
