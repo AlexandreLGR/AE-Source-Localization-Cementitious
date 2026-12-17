@@ -7,6 +7,7 @@ import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 
 from .data_loading import PLATE, SENSORS
+from .quality_score import quality_class
 
 
 def _plate():
@@ -57,5 +58,18 @@ def plot_error_vs_noise(noise_levels, median, high, path):
     ax.set_title("2D DEMO - simulated data, not research results")
     ax.grid(alpha=0.3)
     ax.legend()
+    fig.savefig(path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_classes(sources, found, scores, path):
+    """Same map, colored by quality class instead of residual."""
+    fig, ax = _plate()
+    ax.scatter(*sources.T, s=110, facecolors="none", edgecolors="gray", label="true source")
+    classes = np.array([quality_class(s) for s in scores])
+    for name, color in (("A", "tab:green"), ("B", "tab:orange"), ("C", "tab:gray")):
+        keep = classes == name
+        ax.scatter(*found[keep].T, color=color, label=f"class {name} ({keep.sum()})")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=4)
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)

@@ -10,12 +10,13 @@
 | `data_loading.py` | Load the hits exported from the acquisition system | 2D demo (simulated hits) |
 | `hit_grouping.py` | Group the hits of one event (6-, 5- and 4-sensor groups) | 2D demo (simplified) |
 | `tdoa_solver.py` | Locate each event | 2D demo (simplified) |
-| `quality_score.py` | Residual of each located event | 2D demo (simplified) |
-| `plots.py` | 3D localization maps and acoustic emission parameter plots | 2D demo (map and GIF) |
+| `quality_score.py` | Residual and quality class of each located event | 2D demo (residual, three classes) |
+| `ae_analysis.py` | Acoustic emission parameters and time-frequency map | 2D demo (simulated bursts, spectrogram) |
+| `plots.py` | 3D localization maps and acoustic emission parameter plots | 2D demo (map, map by class and GIF) |
 
 ## Demo interface
 - **Input:** simulated hits (arrival time in µs, channel), sensor coordinates, velocity.
-- **Output:** one 2D position and one residual (µs) per event.
+- **Output:** one 2D position, one residual (µs) and one class (A, B or C) per event.
 - **Conventions:** lengths in cm, origin at a corner of the plate.
 - **Dependencies:** NumPy, SciPy, Matplotlib.
 
@@ -41,12 +42,13 @@ Without noise, the solver must recover each simulated source to within 1 mm.
 | `data_loading.py` | Charger les hits exportés du système d'acquisition | Démo 2D (hits simulés) |
 | `hit_grouping.py` | Regrouper les hits d'un même événement (groupes à 6, 5 et 4 capteurs) | Démo 2D (simplifiée) |
 | `tdoa_solver.py` | Localiser chaque événement | Démo 2D (simplifiée) |
-| `quality_score.py` | Résidu de chaque événement localisé | Démo 2D (simplifiée) |
-| `plots.py` | Cartes de localisation 3D et figures des paramètres d'émission acoustique | Démo 2D (carte et GIF) |
+| `quality_score.py` | Résidu et classe de qualité de chaque événement localisé | Démo 2D (résidu, trois classes) |
+| `ae_analysis.py` | Paramètres d'émission acoustique et carte temps-fréquence | Démo 2D (salves simulées, spectrogramme) |
+| `plots.py` | Cartes de localisation 3D et figures des paramètres d'émission acoustique | Démo 2D (carte, carte par classe et GIF) |
 
 ## Interface de la démo
 - **Entrée :** hits simulés (temps d'arrivée en µs, voie), coordonnées des capteurs, vitesse.
-- **Sortie :** une position 2D et un résidu (µs) par événement.
+- **Sortie :** une position 2D, un résidu (µs) et une classe (A, B ou C) par événement.
 - **Conventions :** longueurs en cm, origine à un coin de la plaque.
 - **Dépendances :** NumPy, SciPy, Matplotlib.
 

@@ -22,8 +22,8 @@ Here is what sets the two apart:
 |---|---|---|
 | Geometry | 3D, prismatic specimen, 6 sensors | 2D plate, 4 sensors |
 | Data | A real test, taken to failure | Simulated |
-| Localization | 3D least squares, channel delays corrected, velocity estimated from the data, quality classes | Generic least squares |
-| AE analysis | Hit parameters, RA–average frequency plane, wavelet transform | None |
+| Localization | 3D least squares, channel delays corrected, velocity estimated from the data, quality classes | Generic least squares, three quality classes |
+| AE analysis | Hit parameters, RA–average frequency plane, wavelet transform | Same plots on simulated bursts (spectrogram instead of wavelets) |
 
 > This is a Master's research project (M1 Acoustics and Vibration, Le Mans Université). The test was run in 2025.
 

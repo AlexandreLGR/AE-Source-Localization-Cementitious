@@ -5,8 +5,9 @@ import numpy as np
 
 from src.data_loading import simulate_hits
 from src.hit_grouping import group_hits
-from src.plots import animate_localization, plot_error_vs_noise, plot_localization
-from src.quality_score import quality_score
+from src.ae_analysis import plot_analysis
+from src.plots import animate_localization, plot_classes, plot_error_vs_noise, plot_localization
+from src.quality_score import quality_class, quality_score
 from src.tdoa_solver import locate
 
 
@@ -25,11 +26,15 @@ def main():
     folder = Path(__file__).parent
     plot_localization(sources, found, scores, folder / "demo_2d.png")
     animate_localization(sources, found, scores, folder / "demo_2d.gif")
+    plot_classes(sources, found, scores, folder / "demo_2d_classes.png")
+    plot_analysis(folder / "demo_2d_ae_analysis.png")
     levels = [0.1, 0.25, 0.5, 1, 2, 4]  # µs
     errors = [10 * run(level, n_events=300)[3] for level in levels]  # mm
     plot_error_vs_noise(levels, [np.median(e) for e in errors], [np.percentile(e, 95) for e in errors],
                         folder / "demo_2d_noise.png")
     print("2D DEMO - simulated data")
+    classes = [quality_class(s) for s in scores]
+    print("Classes:", {c: classes.count(c) for c in "ABC"})
     print(f"Mean error: {10 * error.mean():.1f} mm (max {10 * error.max():.1f} mm)")
 
 

@@ -22,8 +22,8 @@ Voici ce qui sépare les deux :
 |---|---|---|
 | Géométrie | 3D, éprouvette prismatique, 6 capteurs | Plaque 2D, 4 capteurs |
 | Données | Un essai réel, jusqu'à la rupture | Simulées |
-| Localisation | Moindres carrés 3D, retards de voie corrigés, vitesse estimée sur les données, classes de qualité | Moindres carrés génériques |
-| Analyse EA | Paramètres des hits, plan RA–fréquence moyenne, ondelettes | Aucune |
+| Localisation | Moindres carrés 3D, retards de voie corrigés, vitesse estimée sur les données, classes de qualité | Moindres carrés génériques, trois classes de qualité |
+| Analyse EA | Paramètres des hits, plan RA–fréquence moyenne, ondelettes | Mêmes figures sur salves simulées (spectrogramme au lieu des ondelettes) |
 
 > C'est un projet de recherche de Master (M1 Acoustique et Vibrations, Le Mans Université). L'essai date de 2025.
 
