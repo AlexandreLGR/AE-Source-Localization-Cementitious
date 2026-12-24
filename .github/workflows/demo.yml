@@ -5,11 +5,14 @@ permissions:
 jobs:
   demo:
     runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1  # the demo already runs one process per core
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt pytest
+      - run: pip install -r requirements.txt pytest nbconvert ipykernel
       - run: python -m pytest
+      - run: jupyter nbconvert --to notebook --execute --stdout demo/walkthrough.ipynb > /dev/null
       - run: python -m demo.run

@@ -130,6 +130,8 @@ Acoustic emission localization is used to monitor concrete structures. This stud
 3. **Each source gets an uncertainty ellipse**, by Monte Carlo on arrival times, velocity and delays.
 4. **The quality class** combines the residual, the size of the ellipse and the number of sensors.
 
+A [step-by-step notebook](demo/walkthrough.ipynb) follows one event, from its arrival times to its quality class.
+
 Over 600 simulated events with 2 µs of noise, the median error is 6 mm, against 13 mm when the delays are ignored:
 
 ![2D demo: position error versus noise, with and without estimating the delays](demo/demo_2d_noise.png)

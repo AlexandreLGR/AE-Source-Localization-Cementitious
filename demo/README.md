@@ -17,6 +17,8 @@
 | Picking | `src/picking.py` | Start of a wave, by fixed threshold or AIC criterion |
 | Figures | `src/plots.py` | 2D map with ellipses, GIF, error studies, picking |
 
+To see the steps one at a time, read the [notebook](walkthrough.ipynb): GitHub displays it with its figures.
+
 Run from the repository root:
 ```bash
 pip install -r requirements.txt
@@ -88,6 +90,8 @@ The error printed by the demo says nothing about the accuracy of the research wo
 | Placement des capteurs | `src/error_map.py` | Erreur attendue en chaque point de la plaque, avant tout essai |
 | Pointé | `src/picking.py` | Début d'une onde, par seuil fixe ou critère AIC |
 | Figures | `src/plots.py` | Carte 2D avec ellipses, GIF, études d'erreur, pointé |
+
+Pour voir les étapes une par une, lire le [notebook](walkthrough.ipynb) : GitHub l'affiche avec ses figures.
 
 À lancer depuis la racine du dépôt :
 ```bash

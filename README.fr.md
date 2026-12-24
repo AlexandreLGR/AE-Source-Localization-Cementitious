@@ -130,6 +130,8 @@ La localisation par émission acoustique sert à surveiller des structures en b�
 3. **Chaque source reçoit une ellipse d'incertitude** par Monte-Carlo sur les temps, la vitesse et les retards.
 4. **La classe de qualité** combine le résidu, la taille de l'ellipse et le nombre de capteurs.
 
+Un [notebook pas à pas](demo/walkthrough.ipynb) suit un événement, de ses temps d'arrivée à sa classe de qualité.
+
 Sur 600 événements simulés avec 2 µs de bruit, l'erreur médiane est de 6 mm, contre 13 mm si les retards sont ignorés :
 
 ![Démo 2D : erreur de position selon le bruit, avec et sans estimation des retards](demo/demo_2d_noise.png)
