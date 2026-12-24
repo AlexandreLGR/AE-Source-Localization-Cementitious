@@ -1,19 +1,19 @@
-"""2D DEMO: naive grouping of the hits of one event."""
+"""2D DEMO: group the hits of one event within a fixed time window."""
 import numpy as np
 
 from .data_loading import SENSORS
 
-WINDOW = 500.0  # µs, chosen for the simulation only
+WINDOW = 500.0  # µs, longer than any travel time in the simulated plate
+MIN_SENSORS = 4  # 3 unknowns (x, y, emission time), so 4 hits leave one to check the fit
 
 
 def group_hits(hits):
-    """Return one array of arrival times, indexed by channel, per event."""
+    """Return one row of arrival times per event, indexed by channel, NaN where a sensor missed it."""
     groups, start = [], -np.inf
     for time, channel in hits:
         if time - start > WINDOW:
             start = time
-            groups.append({})
-        groups[-1].setdefault(channel, time)  # first hit of each channel only
-    # shortcut: keeps only events seen by every sensor, handle partial groups for real data
-    channels = range(len(SENSORS))
-    return [np.array([g[c] for c in channels]) for g in groups if len(g) == len(SENSORS)]
+            groups.append(np.full(len(SENSORS), np.nan))
+        if np.isnan(groups[-1][channel]):  # first hit of each channel only
+            groups[-1][channel] = time
+    return np.array([g for g in groups if np.isfinite(g).sum() >= MIN_SENSORS])

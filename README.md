@@ -1,39 +1,40 @@
 🇫🇷 [Lire en français](README.fr.md)
 
-[![demo](https://github.com/AlexandreLGR/AE-Source-Localization-Concrete/actions/workflows/demo.yml/badge.svg)](https://github.com/AlexandreLGR/AE-Source-Localization-Concrete/actions/workflows/demo.yml)
+[![demo](https://github.com/AlexandreLGR/AE-Source-Localization-Cementitious/actions/workflows/demo.yml/badge.svg)](https://github.com/AlexandreLGR/AE-Source-Localization-Cementitious/actions/workflows/demo.yml)
 
 # Locating acoustic emission sources in a cementitious composite (TDOA)
 
-> ⚠️ The code and demo presented here are in 2D. That is on purpose: the research work is in 3D and is not released. The 3D animation below only contains synthetic data.
->
-> The results were reworked in 2026 with new code. Their accuracy could not be measured, for lack of sources at known positions.
+**3D localization of acoustic emission sources in a cementitious specimen under bending: one real test taken to failure, recorded by 6 sensors.** The 47 most reliable sources gather around x = 10.2 cm. This is consistent with the crack observed between 10.3 and 10.8 cm, to within 1 or 2 cm depending on the assumed sensor positions. A public 2D demo runs the same pipeline on simulated data.
 
-![2D demo on simulated data, not research results](demo/demo_2d.gif)
+![2D demo: true sources, estimated positions and 95 % uncertainty ellipses](demo/demo_2d.png)
 
-*The 2D demo, on simulated data. These are not the research results.*
-
-![Synthetic 3D animation: simulated crack, 6 sensors](demo/demo_3d_simulated.gif)
-
-*A 3D animation as an illustration: the sources are drawn at random and the sensor layout is generic. No research data, and the 3D code is not published.*
-
-Here is what sets the two apart:
-
-| | Research work | Public demo |
-|---|---|---|
-| Geometry | 3D, prismatic specimen, 6 sensors | 2D plate, 4 sensors |
-| Data | A real test, taken to failure | Simulated |
-| Localization | 3D least squares, channel delays corrected, velocity estimated from the data, quality classes | Generic least squares, three quality classes |
-| AE analysis | Hit parameters, RA–average frequency plane, wavelet transform | Same plots on simulated bursts (spectrogram instead of wavelets) |
-
-> This is a Master's research project (M1 Acoustics and Vibration, Le Mans Université). The test was run in 2025.
+*The 2D demo, on simulated data: each source comes with its 95 % uncertainty ellipse and its quality class. These are not the research results.*
 
 ## At a glance
 | | |
 |---|---|
 | Problem | Find where waves start inside a cementitious specimen, from the differences in their arrival times |
-| Method | Hit grouping, delay correction, 3D multilateration, quality classification |
-| Main result | 990 sources located. Late in the test, activity concentrates where the crack was observed |
-| Skills involved | Acoustic emission, signal analysis, wave propagation in heterogeneous media, inverse problems, quality assessment |
+| Method | Hit grouping, channel delay correction, 3D multilateration, uncertainty and quality class for each source |
+| Main result | 47 class A and B sources, median x at 10.2 cm, for a crack between 10.3 and 10.8 cm |
+| What the demo shows | Delays and velocity recovered from the events alone, median error cut by half, uncertainties checked (96 % of the sources inside their 95 % ellipse) |
+| Skills involved | Acoustic emission, signal analysis, wave propagation in heterogeneous media, inverse problems, uncertainty quantification |
+
+## What is public and what is not
+The code and demo are in 2D on purpose: the research work is in 3D and its code is not released.
+
+| | Research work | Public demo |
+|---|---|---|
+| Geometry | 3D, prismatic specimen, 6 sensors | 2D plate, 6 sensors |
+| Data | A real test, taken to failure | Simulated |
+| Localization | 3D least squares, channel delays corrected, velocity estimated from the data | 2D least squares, delays and velocity estimated from the simulated events |
+| Uncertainty | Monte Carlo on arrival times and velocity, quality classes | Monte Carlo on arrival times, velocity and delays, quality classes |
+| AE analysis | Hit parameters, RA–average frequency plane, wavelet transform | Same plots on simulated bursts (spectrogram instead of wavelets) |
+
+![Synthetic 3D animation: simulated crack, 6 sensors](demo/demo_3d_simulated.gif)
+
+*A 3D animation as an illustration: the sources are drawn at random and the sensor layout is generic. No research data.*
+
+> This is a Master's research project (M1 Acoustics and Vibration, Le Mans Université). The test was run in 2025 and the results were reworked in 2026 with new code.
 
 ## Problem
 When a cementitious material gets damaged, it releases small elastic waves. The question is whether their starting point can be recovered from arrival-time differences, with an algorithm that is fully understood from end to end, and above all how far each position can be trusted.
@@ -70,16 +71,41 @@ There are four unknowns (x, y, z, t_e). With five or six sensors, there is some 
 | Class B, correct | 16 |
 | Class C, doubtful | 943 |
 
-Early in the test, activity spreads over x ≈ 7.5 to 11.6 cm. It then narrows to x ≈ 10.1 to 10.7 cm. On the photographs, the crack lies at about 10.3 to 10.8 cm. For class A and B sources, the precision is estimated at about 1 to 2 cm.
+What follows only relies on the 47 class A and B sources, 5 % of the total. The others are too uncertain to be read one by one.
+
+| Position along the beam (x) | Classes A and B | Class C |
+|---|---|---|
+| Median | 10.2 cm | 10.9 cm |
+| Middle half of the sources | 9.8 to 10.7 cm | 9.9 to 12.0 cm |
+| Sources within 1 cm of the middle of the crack | 34 out of 47 (72 %) | 49 % |
+
+**Are these 47 sources enough to see the crack?** They are enough to place the damaged zone to within 1 or 2 cm, including the error on the sensor positions (see [Precision](#precision)). They are not enough to draw the crack, nor to tell it apart from midspan (x = 10 cm), where bending is highest.
+
+Late in the test, activity narrows: the middle half of the last 16 class A and B sources lies between 9.9 and 10.5 cm, against 9.5 to 10.6 cm at the start. With so few sources, this is a trend and not a measurement.
+
+## Precision
+For lack of a source at a known position, the actual error was not measured. What follows is a computed uncertainty.
+
+For each of the 47 sources, the position is computed again 300 times while two inputs vary: the arrival times, with a standard deviation equal to the residual of the source (2 µs at least), and the velocity, drawn between 2400 and 3400 m/s. The resulting spread gives the uncertainty.
+
+| Direction | Median standard deviation |
+|---|---|
+| x, length | 0.6 cm |
+| y, height | 1.1 cm |
+| z, thickness | 0.5 cm |
+
+- **Height is not determined.** Positions drawn at random over the 4 cm height would give almost the same standard deviation (1.15 cm).
+- **Velocity matters little along x.** Between 2400 and 3400 m/s, the median moves by 0.1 cm.
+- **Geometry and delays matter much more.** A second computation, with another assumed sensor layout, a shorter grouping window and delays estimated again, puts the median at 11.6 cm, 1.4 cm further. The table above does not include this error.
 
 ## Validation
-The match with the crack is reassuring, but it is not an independent validation. The settings were tuned on this very specimen, and no source at a known position was recorded.
+The uncertainty is larger than the zone where the crack was seen (5 mm wide). The results are therefore **consistent** with the crack but do not confirm it. Nor is this an independent validation: the class thresholds were tuned on this very specimen, whose crack was known.
 
 ## Limitations
 - A single specimen, so no statistics.
-- The vast majority of sources are classed doubtful.
-- Height is poorly determined because of where the sensors are.
-- Their positions come from a sketch of the setup and were not all measured again.
+- 95 % of the sources are classed doubtful.
+- Height is not determined, because of where the sensors are.
+- The sensor positions come from a sketch of the setup and were not all measured again. This is the main source of error identified.
 - The force curve is not synchronised with the acoustic emission.
 
 ## What this project does not do
@@ -89,13 +115,18 @@ There is no beamforming and no machine learning, and the method is nothing new. 
 Acoustic emission localization is used to monitor concrete structures. This study of one laboratory specimen does **not** demonstrate that capability.
 
 ## Code
-The 3D research code is not published. [`src/`](src/README.md) follows the same pipeline as a **2D demo version** ([how to run it](demo/README.md)).
+[`src/`](src/README.md) holds the **2D demo version** ([how to run it](demo/README.md)). It follows the steps of the research work, rewritten for 2D:
 
-![2D demo on simulated data: true and estimated positions](demo/demo_2d.png)
+1. **The emission time is an unknown of the fit.** All sensors therefore carry the same weight, instead of depending on the noise of a reference sensor.
+2. **Channel delays and velocity are estimated from the events**, with a cost function that resists hits dated too late.
+3. **Each source gets an uncertainty ellipse**, by Monte Carlo on arrival times, velocity and delays.
+4. **The quality class** combines the residual, the size of the ellipse and the number of sensors.
 
-Here is how the position error grows with timing noise (2D demo, 300 simulated sources per level):
+Over 600 simulated events with 2 µs of noise, the median error is 6 mm, against 13 mm when the delays are ignored:
 
-![2D demo: position error versus arrival-time noise](demo/demo_2d_noise.png)
+![2D demo: position error versus noise, with and without estimating the delays](demo/demo_2d_noise.png)
+
+These figures describe the demo, not the precision of the research work.
 
 ## Future work
 - Calibrate with pencil-lead (Hsu-Nielsen) breaks, to finally measure the actual error.

@@ -6,12 +6,14 @@
 
 | Step | Module | In this demo |
 |---|---|---|
-| Hits | `src/data_loading.py` | 20 simulated events, 4 sensors, plate |
-| Grouping | `src/hit_grouping.py` | Naive time window |
-| Localization | `src/tdoa_solver.py` | Generic least squares |
-| Score and class | `src/quality_score.py` | RMS residual, then class A, B or C |
+| Hits | `src/data_loading.py` | Simulated tests of 100 events, 6 sensors around a plate, missed and late hits |
+| Grouping | `src/hit_grouping.py` | Fixed time window, events seen by at least 4 sensors |
+| Calibration | `src/calibration.py` | Velocity and trigger delay of each channel, estimated from the events |
+| Localization | `src/tdoa_solver.py` | Least squares, emission time as an unknown, several starting points |
+| Uncertainty | `src/uncertainty.py` | Monte Carlo on arrival times, velocity and delays |
+| Class | `src/quality_score.py` | A, B or C, from the residual, the ellipse and the number of sensors |
 | AE analysis | `src/ae_analysis.py` | Simulated bursts: RA–frequency plane and mean spectrogram |
-| Figure | `src/plots.py` | 2D map, map by class, GIF |
+| Figures | `src/plots.py` | 2D map with ellipses, GIF, error versus noise |
 
 Run from the repository root:
 ```bash
@@ -23,11 +25,17 @@ python -m demo.run
 
 ![2D demo on simulated data](demo_2d.png)
 
+The ellipses contain the true source with a probability of 95 %. The demo checks it on 600 events:
+
+| Class | Events | Median error | 95th percentile |
+|---|---|---|---|
+| A | 387 | 5.4 mm | 12.0 mm |
+| B | 158 | 6.8 mm | 17.4 mm |
+| C | 55 | 22.5 mm | 41.1 mm |
+
+The true source lies inside its ellipse for 96 % of the events. Estimating the delays and the velocity cuts the median error from 13.5 to 6.2 mm:
+
 ![2D demo: position error versus arrival-time noise](demo_2d_noise.png)
-
-The same events, colored by quality class (thresholds on the residual, suited to the simulated noise only):
-
-![2D demo: map colored by quality class](demo_2d_classes.png)
 
 Acoustic emission parameters computed on 600 simulated bursts, not on measurements:
 
@@ -43,12 +51,14 @@ The error printed by the demo says nothing about the accuracy of the research wo
 
 | Étape | Module | Dans cette démo |
 |---|---|---|
-| Hits | `src/data_loading.py` | 20 événements simulés, 4 capteurs, plaque |
-| Regroupement | `src/hit_grouping.py` | Fenêtre temporelle simple |
-| Localisation | `src/tdoa_solver.py` | Moindres carrés génériques |
-| Score et classe | `src/quality_score.py` | Résidu quadratique moyen, puis classe A, B ou C |
+| Hits | `src/data_loading.py` | Essais simulés de 100 événements, 6 capteurs autour d'une plaque, hits manqués ou tardifs |
+| Regroupement | `src/hit_grouping.py` | Fenêtre temporelle fixe, événements vus par au moins 4 capteurs |
+| Calibration | `src/calibration.py` | Vitesse et retard de chaque voie, estimés sur les événements |
+| Localisation | `src/tdoa_solver.py` | Moindres carrés, instant d'émission inconnu, plusieurs points de départ |
+| Incertitude | `src/uncertainty.py` | Monte-Carlo sur les temps, la vitesse et les retards |
+| Classe | `src/quality_score.py` | A, B ou C, selon le résidu, l'ellipse et le nombre de capteurs |
 | Analyse EA | `src/ae_analysis.py` | Salves simulées : plan RA–fréquence et spectrogramme moyen |
-| Figure | `src/plots.py` | Carte 2D, carte par classe, GIF |
+| Figures | `src/plots.py` | Carte 2D avec ellipses, GIF, erreur selon le bruit |
 
 À lancer depuis la racine du dépôt :
 ```bash
@@ -60,11 +70,17 @@ python -m demo.run
 
 ![Démo 2D sur données simulées](demo_2d.png)
 
+Les ellipses contiennent la vraie source avec une probabilité de 95 %. La démo le vérifie sur 600 événements :
+
+| Classe | Événements | Erreur médiane | 95e centile |
+|---|---|---|---|
+| A | 387 | 5,4 mm | 12,0 mm |
+| B | 158 | 6,8 mm | 17,4 mm |
+| C | 55 | 22,5 mm | 41,1 mm |
+
+La vraie source se trouve dans son ellipse pour 96 % des événements. Estimer les retards et la vitesse ramène l'erreur médiane de 13,5 à 6,2 mm :
+
 ![Démo 2D : erreur de position selon le bruit](demo_2d_noise.png)
-
-Les mêmes événements, colorés par classe de qualité (seuils sur le résidu, adaptés au seul bruit simulé) :
-
-![Démo 2D : carte colorée par classe de qualité](demo_2d_classes.png)
 
 Paramètres d'émission acoustique calculés sur 600 salves simulées, et non sur des mesures :
 

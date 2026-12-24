@@ -27,19 +27,19 @@ def simulate_bursts(n_hits=600, seed=1):
 
 
 def parameters(t, waves):
-    """Rise time (µs, onset to peak), amplitude (V) and RA (µs/V) of each burst."""
+    """Amplitude (V), RA = rise time / amplitude (µs/V) and average frequency (kHz) of each burst."""
     peak = np.abs(waves).argmax(axis=1)
     amp = np.abs(waves).max(axis=1)
-    onset = (np.abs(waves) > 0.1 * amp[:, None]).argmax(axis=1)  # shortcut: threshold crossing, no AIC picking
+    onset = (np.abs(waves) > 0.1 * amp[:, None]).argmax(axis=1)  # first crossing of 10 % of the peak
     rise = (peak - onset) / FS * 1e6
     zero_crossings = (np.diff(np.sign(waves[:, 256:]), axis=1) != 0).sum(axis=1)
     freq = zero_crossings / (2 * (N - 256) / FS) / 1e3  # kHz
-    return rise, amp, rise / amp, freq
+    return amp, rise / amp, freq
 
 
 def plot_analysis(path):
     t, waves = simulate_bursts()
-    rise, amp, ra, freq = parameters(t, waves)
+    amp, ra, freq = parameters(t, waves)
     fig, (left, right) = plt.subplots(1, 2, figsize=(13, 5))
 
     points = left.scatter(ra, freq, c=amp, cmap="viridis", marker="x", s=14)
