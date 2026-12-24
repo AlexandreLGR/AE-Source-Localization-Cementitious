@@ -69,3 +69,10 @@ def test_aic_dates_the_start_better_than_a_threshold():
     threshold = np.array([threshold_onset(w) for w in waves]) - START
     assert np.median(np.abs(aic)) < np.nanmedian(np.abs(threshold))
     assert np.percentile(np.abs(aic), 95) < 15  # µs: the end of a burst is never taken for its start
+
+
+def test_aic_is_not_fooled_by_a_flat_start():
+    signal = np.random.default_rng(0).normal(0, 0.01, 400)
+    signal[:30] = 0
+    signal[200:] += np.sin(0.6 * np.arange(200))
+    assert aic_onset(signal) == pytest.approx(200, abs=3)

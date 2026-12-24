@@ -4,7 +4,7 @@
 
 # Locating acoustic emission sources in a cementitious composite (TDOA)
 
-**3D localization of acoustic emission sources in a cementitious specimen under bending: one real test taken to failure, recorded by 6 sensors.** Out of 1205 located sources, the 217 most reliable gather around x = 11.6 cm, about 1 cm from the observed crack (10.3 to 10.8 cm), and move closer to it late in the test. The remaining offset is systematic: the exact sensor positions and the channel delays are its most likely causes. A public 2D demo runs the same pipeline on simulated data.
+**3D localization of acoustic emission sources in a cementitious specimen under bending: one real test taken to failure, recorded by 6 sensors.** Out of 1175 located sources, the 188 most reliable gather around x = 11.6 cm, about 1 cm from the observed crack (10.3 to 10.8 cm), and move closer to it late in the test. The remaining offset is systematic: the exact sensor positions and the channel delays are its most likely causes. A public 2D demo runs the same pipeline on simulated data.
 
 ![2D demo: true sources, estimated positions and 95 % uncertainty ellipses](demo/demo_2d.png)
 
@@ -15,7 +15,7 @@
 |---|---|
 | Problem | Find where waves start inside a cementitious specimen, from the differences in their arrival times |
 | Method | Hit grouping, channel delay correction, 3D multilateration, uncertainty and quality class for each source |
-| Main result | 217 class A and B sources, median x at 11.6 cm, for a crack between 10.3 and 10.8 cm |
+| Main result | 188 class A and B sources, median x at 11.6 cm, for a crack between 10.3 and 10.8 cm |
 | What the demo shows | Delays and velocity recovered from the events alone, median error cut by half, uncertainties checked (96 % of the sources inside their 95 % ellipse), effect of sensor placement quantified |
 | Skills involved | Acoustic emission, signal analysis, wave propagation in heterogeneous media, inverse problems, uncertainty quantification |
 
@@ -47,7 +47,7 @@ For a source at position p, emitting at time t_e, and a sensor i placed at s_i:
 
 $$\lVert \mathbf{s}_i - \mathbf{p} \rVert = v\,(t_i - t_e)$$
 
-There are four unknowns (x, y, z, t_e). With five or six sensors, there is some slack left to check the solution. With four, the residual is zero by construction and says nothing about quality.
+There are four unknowns (x, y, z, t_e). With five or six sensors, there is some slack left to check the solution. With four, the residual is zero by construction and says nothing about quality: such events are always classed doubtful.
 
 ## Data
 - Specimen B22: a 20 × 4 × 4 cm prism of cementitious composite (not pure concrete).
@@ -65,44 +65,44 @@ There are four unknowns (x, y, z, t_e). With five or six sensors, there is some 
 ## Results
 | Events | Count |
 |---|---|
-| Hit groups | 1766 (665 with 4 sensors, 834 with 5, 267 with 6) |
-| Located sources | 1205 |
+| Hit groups | 1676 (598 with 4 sensors, 811 with 5, 267 with 6) |
+| Located sources | 1175 |
 | Class A, reliable | 108 |
-| Class B, correct | 109 |
-| Class C, doubtful | 988 |
+| Class B, correct | 80 |
+| Class C, doubtful | 987 |
 
-What follows only relies on the 217 class A and B sources, 18 % of the total. The others are too uncertain to be read one by one.
+What follows only relies on the 188 class A and B sources, 16 % of the total. The others are too uncertain to be read one by one.
 
 | Position along the beam (x) | Classes A and B | Class C |
 |---|---|---|
 | Median | 11.6 cm | 12.0 cm |
-| Middle half of the sources | 10.8 to 12.5 cm | 10.7 to 13.3 cm |
-| Sources within 1 cm of the middle of the crack | 88 out of 217 (41 %) | 32 % |
+| Middle half of the sources | 10.8 to 12.4 cm | 10.8 to 13.4 cm |
+| Sources within 1 cm of the middle of the crack | 78 out of 188 (41 %) | 32 % |
 
-**Are these 217 sources enough to see the crack?** No. They place the damaged zone to within 1 or 2 cm, with an offset of about 1 cm to the right. They can neither draw the crack nor tell it apart from midspan (x = 10 cm), where bending is highest.
+**Are these 188 sources enough to see the crack?** No. They place the damaged zone to within 1 or 2 cm, with an offset of about 1 cm to the right. They can neither draw the crack nor tell it apart from midspan (x = 10 cm), where bending is highest.
 
 As the test goes on, activity moves closer to the crack:
 
 | Class A and B sources | Median x | Within 1 cm of the middle of the crack |
 |---|---|---|
-| First third | 12.2 cm | 25 % |
-| Second third | 11.8 cm | 36 % |
+| First third | 12.1 cm | 27 % |
+| Second third | 11.7 cm | 37 % |
 | Last third | 11.2 cm | 61 % |
 
 ## Precision
 For lack of a source at a known position, the actual error was not measured. What follows is a computed uncertainty.
 
-For each of the 217 sources, the position is computed again 150 times while two inputs vary: the arrival times, with a standard deviation equal to the residual of the source (2 µs at least), and the velocity, drawn between 3200 and 3900 m/s, the two values obtained with these settings. The resulting spread gives the uncertainty.
+For each of the 188 sources, the position is computed again 150 times while two inputs vary: the arrival times, with a standard deviation equal to the residual of the source (2 µs at least), and the velocity, drawn between 3200 and 3900 m/s, the two values obtained with these settings. The resulting spread gives the uncertainty.
 
 | Direction | Median standard deviation |
 |---|---|
-| x, length | 0.7 cm |
-| y, height | 1.1 cm |
+| x, length | 0.8 cm |
+| y, height | 1.0 cm |
 | z, thickness | 0.7 cm |
 
 - **Height is not determined.** Positions drawn at random over the 4 cm height would give almost the same standard deviation (1.15 cm).
 - **Velocity matters little along x.** Going from 3200 to 3900 m/s moves the median by 0.4 cm.
-- **Geometry and delays matter much more.** An earlier computation, with a former sensor layout that has since been dropped, a longer grouping window and other delays, kept 47 class A and B sources with a median at 10.2 cm. That is a 1.4 cm difference, and the table above does not account for it.
+- **Geometry and delays matter much more.** An earlier computation, with a former sensor layout that has since been dropped, a longer grouping window and other delays, kept 47 class A and B sources (with less strict class rules) with a median at 10.2 cm. That is a 1.4 cm difference, and the table above does not account for it.
 
 ## Validation
 The offset of about 1 cm from the crack is larger than the statistical uncertainty of the median (± 0.2 cm), so it is systematic. The sensor positions and the channel delays are the most likely causes.
@@ -111,7 +111,8 @@ The earlier computation landed closer to the crack, but its sensor layout is no 
 
 ## Limitations
 - A single specimen, so no statistics.
-- 82 % of the sources are classed doubtful, and 72 % are stuck against a face of the specimen (none of class A or B).
+- Arrival times drawn at random, sensor by sensor, would still give about 70 class A or B sources, against 188 for the test. Some of the sources kept may therefore be chance fits.
+- 84 % of the sources are classed doubtful, and 72 % are stuck against a face of the specimen (none of class A or B).
 - Height is not determined, because of where the sensors are.
 - The sensor positions in use were not all measured again on the specimen. This is the main source of error identified.
 - The force curve is not synchronised with the acoustic emission.

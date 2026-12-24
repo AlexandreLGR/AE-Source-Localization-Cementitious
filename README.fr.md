@@ -4,7 +4,7 @@
 
 # Localiser les sources d'émission acoustique dans un composite cimentaire (TDOA)
 
-**Localisation 3D de sources d'émission acoustique dans une éprouvette cimentaire en flexion : un essai réel jusqu'à la rupture, écouté par 6 capteurs.** Sur 1205 sources localisées, les 217 plus fiables se placent autour de x = 11,6 cm, à environ 1 cm de la fissure observée (10,3 à 10,8 cm), et s'en rapprochent en fin d'essai. L'écart qui reste est systématique : la position exacte des capteurs et les retards de voie en sont les causes les plus probables. Une démo publique en 2D reprend la chaîne de traitement sur des données simulées.
+**Localisation 3D de sources d'émission acoustique dans une éprouvette cimentaire en flexion : un essai réel jusqu'à la rupture, écouté par 6 capteurs.** Sur 1175 sources localisées, les 188 plus fiables se placent autour de x = 11,6 cm, à environ 1 cm de la fissure observée (10,3 à 10,8 cm), et s'en rapprochent en fin d'essai. L'écart qui reste est systématique : la position exacte des capteurs et les retards de voie en sont les causes les plus probables. Une démo publique en 2D reprend la chaîne de traitement sur des données simulées.
 
 ![Démo 2D : sources réelles, positions estimées et ellipses d'incertitude à 95 %](demo/demo_2d.png)
 
@@ -15,7 +15,7 @@
 |---|---|
 | Problème | Retrouver d'où partent les ondes dans une éprouvette à base de ciment, à partir de leurs différences de temps d'arrivée |
 | Méthode | Regroupement des hits, correction des retards de voie, multilatération 3D, incertitude et classe de qualité par source |
-| Résultat principal | 217 sources de classes A et B, médiane en x à 11,6 cm, pour une fissure entre 10,3 et 10,8 cm |
+| Résultat principal | 188 sources de classes A et B, médiane en x à 11,6 cm, pour une fissure entre 10,3 et 10,8 cm |
 | Ce que la démo démontre | Retards et vitesse retrouvés à partir des seuls événements, erreur médiane divisée par deux, incertitudes vérifiées (96 % des sources dans leur ellipse à 95 %), effet du placement des capteurs chiffré |
 | Compétences mobilisées | Émission acoustique, analyse du signal, propagation en milieu hétérogène, problèmes inverses, quantification des incertitudes |
 
@@ -47,7 +47,7 @@ Pour une source en p, qui émet à l'instant t_e, et un capteur i placé en s_i 
 
 $$\lVert \mathbf{s}_i - \mathbf{p} \rVert = v\,(t_i - t_e)$$
 
-On a quatre inconnues (x, y, z, t_e). Avec cinq ou six capteurs, il reste de la marge pour contrôler la solution. Avec quatre, le résidu est nul par construction et ne dit rien sur la qualité.
+On a quatre inconnues (x, y, z, t_e). Avec cinq ou six capteurs, il reste de la marge pour contrôler la solution. Avec quatre, le résidu est nul par construction et ne dit rien sur la qualité : ces événements sont toujours classés douteux.
 
 ## Données
 - Éprouvette B22 : un prisme de 20 × 4 × 4 cm, en composite à base de ciment (ce n'est pas un béton pur).
@@ -65,44 +65,44 @@ On a quatre inconnues (x, y, z, t_e). Avec cinq ou six capteurs, il reste de la 
 ## Résultats
 | Événements | Nombre |
 |---|---|
-| Groupes de hits | 1766 (665 à 4 capteurs, 834 à 5, 267 à 6) |
-| Sources localisées | 1205 |
+| Groupes de hits | 1676 (598 à 4 capteurs, 811 à 5, 267 à 6) |
+| Sources localisées | 1175 |
 | Classe A, fiables | 108 |
-| Classe B, correctes | 109 |
-| Classe C, douteuses | 988 |
+| Classe B, correctes | 80 |
+| Classe C, douteuses | 987 |
 
-La suite ne s'appuie que sur les 217 sources de classes A et B, soit 18 % du total. Les autres sont trop incertaines pour être interprétées une à une.
+La suite ne s'appuie que sur les 188 sources de classes A et B, soit 16 % du total. Les autres sont trop incertaines pour être interprétées une à une.
 
 | Position le long de la poutre (x) | Classes A et B | Classe C |
 |---|---|---|
 | Médiane | 11,6 cm | 12,0 cm |
-| Moitié centrale des sources | 10,8 à 12,5 cm | 10,7 à 13,3 cm |
-| Sources à moins de 1 cm du milieu de la fissure | 88 sur 217 (41 %) | 32 % |
+| Moitié centrale des sources | 10,8 à 12,4 cm | 10,8 à 13,4 cm |
+| Sources à moins de 1 cm du milieu de la fissure | 78 sur 188 (41 %) | 32 % |
 
-**Ces 217 sources suffisent-elles à voir la fissure ?** Non. Elles situent la zone endommagée à 1 ou 2 cm près, avec un décalage d'environ 1 cm vers la droite. Elles ne permettent ni de dessiner la fissure, ni de la distinguer du milieu de la poutre (x = 10 cm), où la flexion est maximale.
+**Ces 188 sources suffisent-elles à voir la fissure ?** Non. Elles situent la zone endommagée à 1 ou 2 cm près, avec un décalage d'environ 1 cm vers la droite. Elles ne permettent ni de dessiner la fissure, ni de la distinguer du milieu de la poutre (x = 10 cm), où la flexion est maximale.
 
 Au fil de l'essai, l'activité se rapproche de la fissure :
 
 | Sources A et B | Médiane en x | À moins de 1 cm du milieu de la fissure |
 |---|---|---|
-| Premier tiers | 12,2 cm | 25 % |
-| Deuxième tiers | 11,8 cm | 36 % |
+| Premier tiers | 12,1 cm | 27 % |
+| Deuxième tiers | 11,7 cm | 37 % |
 | Dernier tiers | 11,2 cm | 61 % |
 
 ## Précision
 Faute de source à position connue, l'erreur réelle n'a pas été mesurée. Ce qui suit est une incertitude calculée.
 
-Pour chacune des 217 sources, la position est recalculée 150 fois en faisant varier deux entrées : les temps d'arrivée, d'un écart-type égal au résidu de la source (2 µs au minimum), et la vitesse, tirée entre 3200 et 3900 m/s, les deux valeurs obtenues avec ces réglages. La dispersion obtenue donne l'incertitude.
+Pour chacune des 188 sources, la position est recalculée 150 fois en faisant varier deux entrées : les temps d'arrivée, d'un écart-type égal au résidu de la source (2 µs au minimum), et la vitesse, tirée entre 3200 et 3900 m/s, les deux valeurs obtenues avec ces réglages. La dispersion obtenue donne l'incertitude.
 
 | Direction | Écart-type médian |
 |---|---|
-| x, longueur | 0,7 cm |
-| y, hauteur | 1,1 cm |
+| x, longueur | 0,8 cm |
+| y, hauteur | 1,0 cm |
 | z, épaisseur | 0,7 cm |
 
 - **La hauteur n'est pas déterminée.** Des positions tirées au hasard sur les 4 cm de hauteur donneraient presque le même écart-type (1,15 cm).
 - **La vitesse compte peu en x.** Passer de 3200 à 3900 m/s déplace la médiane de 0,4 cm.
-- **La géométrie et les retards comptent bien plus.** Un calcul antérieur, avec une ancienne disposition des capteurs abandonnée depuis, une fenêtre de regroupement plus longue et d'autres retards, gardait 47 sources A et B, de médiane 10,2 cm. L'écart est de 1,4 cm, et le tableau ci-dessus n'en tient pas compte.
+- **La géométrie et les retards comptent bien plus.** Un calcul antérieur, avec une ancienne disposition des capteurs abandonnée depuis, une fenêtre de regroupement plus longue et d'autres retards, gardait 47 sources A et B (avec des règles de classe moins strictes), de médiane 10,2 cm. L'écart est de 1,4 cm, et le tableau ci-dessus n'en tient pas compte.
 
 ## Validation
 Le décalage d'environ 1 cm avec la fissure dépasse l'incertitude statistique de la médiane (± 0,2 cm) : il est donc systématique. La position des capteurs et les retards de voie en sont les causes les plus probables.
@@ -111,7 +111,8 @@ Le calcul antérieur tombait plus près de la fissure, mais sa disposition des c
 
 ## Limites
 - Une seule éprouvette, donc aucune statistique.
-- 82 % des sources sont classées douteuses, et 72 % sont plaquées contre une face de l'éprouvette (aucune de classe A ou B).
+- Des temps tirés au hasard, capteur par capteur, donneraient encore environ 70 sources de classe A ou B, contre 188 sur l'essai. Une partie des sources retenues peut donc être fortuite.
+- 84 % des sources sont classées douteuses, et 72 % sont plaquées contre une face de l'éprouvette (aucune de classe A ou B).
 - La hauteur n'est pas déterminée, à cause de l'emplacement des capteurs.
 - Les positions retenues pour les capteurs n'ont pas toutes été remesurées sur l'éprouvette. C'est la première source d'erreur identifiée.
 - La courbe de force n'est pas synchronisée avec l'émission acoustique.

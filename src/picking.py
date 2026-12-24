@@ -22,4 +22,5 @@ def aic_onset(signal):
     total, squares = np.cumsum(signal), np.cumsum(signal**2)
     before = squares[k - 1] / k - (total[k - 1] / k) ** 2
     after = (squares[-1] - squares[k - 1]) / (n - k) - ((total[-1] - total[k - 1]) / (n - k)) ** 2
-    return float(k[np.argmin(k * np.log(before) + (n - k - 1) * np.log(after))])
+    floor = 1e-8  # V²: a perfectly flat segment has no variance, and log(0) would always win
+    return float(k[np.argmin(k * np.log(np.maximum(before, floor)) + (n - k - 1) * np.log(np.maximum(after, floor)))])
