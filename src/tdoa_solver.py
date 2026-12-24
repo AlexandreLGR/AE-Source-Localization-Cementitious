@@ -11,13 +11,13 @@ from .data_loading import PLATE, SENSORS
 STARTS = PLATE * [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.75, 0.75], [0.25, 0.75]]
 
 
-def locate(times, slowness, delays, starts=STARTS):
+def locate(times, slowness, delays, starts=STARTS, sensors=SENSORS):
     """Return (position in cm, RMS residual in µs per degree of freedom).
 
     slowness is 1 / velocity (µs/cm), delays the trigger delay of each channel (µs).
     """
     seen = np.isfinite(times)
-    sensors, arrivals = SENSORS[seen], (times - delays)[seen]
+    sensors, arrivals = sensors[seen], (times - delays)[seen]
     arrivals = arrivals - arrivals.min()
 
     def residuals(p):

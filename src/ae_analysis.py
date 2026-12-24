@@ -8,6 +8,7 @@ from scipy.signal import spectrogram
 
 FS = 1e6  # Hz, same sampling rate as the research acquisition
 N = 1024  # samples per waveform
+START = 256  # sample where each simulated wave starts (pre-trigger)
 
 
 def simulate_bursts(n_hits=600, seed=1):
@@ -18,7 +19,7 @@ def simulate_bursts(n_hits=600, seed=1):
     amp = rng.uniform(0.05, 1.0, n_hits)  # V
     decay = rng.uniform(60e-6, 250e-6, n_hits)  # s
     rise = rng.uniform(5e-6, 80e-6, n_hits)  # s, slow rise gives a high RA
-    start = 256e-6  # pre-trigger
+    start = START / FS
     after = np.clip(t - start, 0, None)
     envelope = (1 - np.exp(-after / rise[:, None])) * np.exp(-after / decay[:, None])
     waves = amp[:, None] * envelope / envelope.max(axis=1, keepdims=True) * np.sin(2 * np.pi * freq[:, None] * t)
@@ -32,8 +33,8 @@ def parameters(t, waves):
     amp = np.abs(waves).max(axis=1)
     onset = (np.abs(waves) > 0.1 * amp[:, None]).argmax(axis=1)  # first crossing of 10 % of the peak
     rise = (peak - onset) / FS * 1e6
-    zero_crossings = (np.diff(np.sign(waves[:, 256:]), axis=1) != 0).sum(axis=1)
-    freq = zero_crossings / (2 * (N - 256) / FS) / 1e3  # kHz
+    zero_crossings = (np.diff(np.sign(waves[:, START:]), axis=1) != 0).sum(axis=1)
+    freq = zero_crossings / (2 * (N - START) / FS) / 1e3  # kHz
     return amp, rise / amp, freq
 
 

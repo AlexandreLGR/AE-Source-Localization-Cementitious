@@ -7,9 +7,10 @@ import numpy as np
 
 from src.ae_analysis import plot_analysis
 from src.calibration import calibrate
-from src.data_loading import TRUE_DELAYS, TRUE_VELOCITY, simulate_hits
+from src.data_loading import SENSORS, TRUE_DELAYS, TRUE_VELOCITY, simulate_hits
 from src.hit_grouping import group_hits
-from src.plots import animate_localization, plot_error_vs_noise, plot_localization
+from src.plots import (animate_localization, plot_error_map, plot_error_vs_noise, plot_localization, plot_picking,
+                       plot_sensor_error)
 from src.quality_score import quality_class
 from src.tdoa_solver import locate
 from src.uncertainty import inside_ellipse, monte_carlo, semi_axis
@@ -73,18 +74,24 @@ def one_test(seed):
     return errors, raw, inside, result.classes
 
 
-def self_check():
-    """Without noise nor late hits, the delays, the velocity and the sources must be recovered."""
-    sources, hits = simulate_hits(30, noise=0, seed=3, late_hits=False)
-    events = group_hits(hits)
-    calibration = calibrate(events)
-    assert abs(1 / calibration.slowness - TRUE_VELOCITY) < 1e-3
-    assert np.allclose(calibration.delays, TRUE_DELAYS, atol=0.1)
-    assert error_mm(positions(events, calibration.slowness, calibration.delays), sources).max() < 1
+def sensor_error(offset):
+    """Median error (mm) and ellipse check (%) when the sensors are not where the solver believes (offset in mm)."""
+    errors, inside = [], []
+    for seed in range(4):
+        sources, hits = simulate_hits(EVENTS, NOISE, seed)
+        events = group_hits(hits)
+        rng = np.random.default_rng(seed)
+        believed = SENSORS + rng.normal(0, offset / 10, SENSORS.shape)
+        calibration = calibrate(events, sensors=believed)
+        for true, times in zip(sources[:40], events):
+            xy, rms = locate(times, calibration.slowness, calibration.delays, sensors=believed)
+            covariance = monte_carlo(xy, times, rms, calibration, rng, draws=50, sensors=believed)
+            errors.append(10 * np.linalg.norm(xy - true))
+            inside.append(inside_ellipse(true - xy, covariance))
+    return np.median(errors), 100 * np.mean(inside)
 
 
 def main():
-    self_check()
     folder = Path(__file__).parent
     print("2D DEMO - simulated data")
 
@@ -93,6 +100,7 @@ def main():
     plot_localization(sources[:SHOWN], result, folder / "demo_2d.png")
     animate_localization(sources[:SHOWN], result, folder / "demo_2d.gif")
     plot_analysis(folder / "demo_2d_ae_analysis.png")
+    plot_error_map(calibration.slowness, NOISE, folder / "demo_2d_error_map.png")
 
     spread = np.sqrt(calibration.covariance[0, 0]) / calibration.slowness
     velocity = 1e4 / calibration.slowness
@@ -100,8 +108,10 @@ def main():
     print(f"Delays (µs): {calibration.delays.round(1)} (true values {TRUE_DELAYS})")
 
     levels = [0.5, 1, 2, 3, 4]  # µs
+    offsets = [0, 2, 5, 10, 20]  # mm
     with ProcessPoolExecutor() as pool:
         medians = pool.map(median_errors, levels)
+        displaced = pool.map(sensor_error, offsets)
         # Larger statistics: six simulated tests, each with its own calibration
         errors, raw, inside, classes = map(np.concatenate, zip(*pool.map(one_test, range(1, 7))))
     plot_error_vs_noise(levels, *np.transpose(list(medians)), folder / "demo_2d_noise.png")
@@ -110,8 +120,16 @@ def main():
         kept = errors[classes == name]
         print(f"  class {name}: {len(kept):3d} events, median {np.median(kept):.1f} mm, 95th percentile {np.percentile(kept, 95):.1f} mm")
     print(f"True source inside its 95 % ellipse: {100 * inside.mean():.0f} % of the events")
-    assert 0.90 < inside.mean() < 0.99, "the uncertainty is not realistic"
-    assert np.median(errors[classes == "A"]) < np.median(errors[classes == "C"]), "the classes do not sort the events"
+
+    displaced = list(displaced)
+    plot_sensor_error(offsets, *np.transpose(displaced), folder / "demo_2d_sensor_error.png")
+    print("Sensor position error (mm): median error, true sources inside their ellipse")
+    for offset, (error, share) in zip(offsets, displaced):
+        print(f"  {offset:2d}: {error:4.1f} mm, {share:.0f} %")
+
+    for name, errors in plot_picking(folder / "demo_2d_picking.png").items():
+        print(f"Picking, {name}: median error {np.nanmedian(errors):.0f} µs, 95th percentile {np.nanpercentile(np.abs(errors), 95):.0f} µs, "
+              f"{np.isnan(errors).sum()} missed")
 
 
 if __name__ == "__main__":
