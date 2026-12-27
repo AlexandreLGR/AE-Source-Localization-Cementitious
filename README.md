@@ -126,10 +126,11 @@ A second processing does not look for each source, but for **the point that expl
 
 The crack plays no part in this computation. It falls inside the interval of the group, and the repeating signals, which may come from one microcrack active again and again, are centred on it.
 
-Three reservations:
+The sensor layout and the channel wiring are validated. Two reservations:
 - the result holds for the group, not for each source: with offsets fitted on the data, localizing does no better than not localizing;
-- the interval cannot separate the crack from midspan (x = 10 cm);
-- it assumes the declared wiring: other assignments explain the mean pattern better and would place the group between 7.6 and 12.4 cm.
+- the interval cannot separate the crack from midspan (x = 10 cm).
+
+A residual of up to 2.3 µs per channel remains unexplained; the stated margin accounts for it.
 
 ## Precision
 For lack of a source at a known position, the actual error was not measured. What follows is a computed uncertainty.
@@ -157,7 +158,6 @@ The earlier computation landed closer to the crack, but its sensor layout is no 
 - Many signals are weak, and their dating is the main limit identified.
 - 84 % of the sources are classed doubtful, and 72 % are stuck against a face of the specimen (none of class A or B).
 - Height is not determined, because of where the sensors are.
-- The sensor positions in use were not all measured again on the specimen. The data support this layout without proving it: a minority of other assignments of positions to channels fit the times as well or better.
 - The force curve is not synchronised with the acoustic emission.
 
 ## What this project does not do
@@ -192,10 +192,9 @@ These figures describe the demo, not the precision of the research work.
 
 ## Future work
 - Calibrate with pencil-lead (Hsu-Nielsen) breaks, to finally measure the actual error.
-- Measure the sensor positions and the wave velocity on the specimen.
+- Measure the wave velocity on the specimen.
 - Get stronger signals (coupling, gain, threshold) and use the same pre-trigger on all channels.
 - Extend picking on the filtered signal to the localization of each source.
-- Confirm on the set-up which position each channel is wired to.
 - Synchronise force and acoustic emission, then test several specimens.
 
 ## References

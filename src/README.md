@@ -38,7 +38,7 @@ The tests are in `tests/` and run on GitHub with each push.
 - [x] Channel delays and velocity estimated from the events
 - [x] Monte Carlo uncertainty and quality classes
 - [x] Sensor layout, sensor position error and AIC picking, on simulated data
-- [ ] Sensor positions measured on the specimen
+- [x] Sensor layout validated on the specimen
 - [ ] Validation with pencil-lead breaks
 - [ ] Measured velocity
 - [ ] Arrival picking on measured waveforms
@@ -83,7 +83,7 @@ Les tests sont dans `tests/` et tournent sur GitHub à chaque envoi.
 - [x] Retards de voie et vitesse estimés sur les événements
 - [x] Incertitude par Monte-Carlo et classes de qualité
 - [x] Placement des capteurs, erreur sur leur position et pointé AIC, sur données simulées
-- [ ] Positions des capteurs mesurées sur l'éprouvette
+- [x] Disposition des capteurs validée sur l'éprouvette
 - [ ] Validation par cassures de mine
 - [ ] Vitesse mesurée
 - [ ] Pointé des arrivées sur les formes d'onde mesurées

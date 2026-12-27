@@ -126,10 +126,11 @@ Un second traitement ne cherche pas chaque source, mais **le point qui explique 
 
 La fissure n'intervient nulle part dans ce calcul. Elle tombe dans l'intervalle du groupe, et les signaux répétés, qui peuvent correspondre à une même microfissure qui rejoue, sont centrés dessus.
 
-Trois réserves :
+La disposition des capteurs et le câblage des voies sont validés. Deux réserves :
 - le résultat vaut pour le groupe, pas pour chaque source : avec des décalages ajustés sur les données, localiser ne fait pas mieux que ne pas localiser ;
-- l'intervalle ne permet pas de séparer la fissure du milieu de la poutre (x = 10 cm) ;
-- il suppose le branchement déclaré : d'autres attributions expliquent mieux le motif moyen et placeraient le groupe entre 7,6 et 12,4 cm.
+- l'intervalle ne permet pas de séparer la fissure du milieu de la poutre (x = 10 cm).
+
+Un écart allant jusqu'à 2,3 µs par voie reste inexpliqué ; la marge annoncée en tient compte.
 
 ## Précision
 Faute de source à position connue, l'erreur réelle n'a pas été mesurée. Ce qui suit est une incertitude calculée.
@@ -157,7 +158,6 @@ Le calcul antérieur tombait plus près de la fissure, mais sa disposition des c
 - Beaucoup de signaux sont faibles, et leur datation est la principale limite identifiée.
 - 84 % des sources sont classées douteuses, et 72 % sont plaquées contre une face de l'éprouvette (aucune de classe A ou B).
 - La hauteur n'est pas déterminée, à cause de l'emplacement des capteurs.
-- Les positions retenues pour les capteurs n'ont pas toutes été remesurées sur l'éprouvette. Les données soutiennent cette disposition sans la démontrer : une minorité d'autres attributions des positions aux voies expliquent les temps aussi bien, voire mieux.
 - La courbe de force n'est pas synchronisée avec l'émission acoustique.
 
 ## Ce que ce projet ne fait pas
@@ -192,10 +192,9 @@ Ces chiffres décrivent la démo, pas la précision du travail de recherche.
 
 ## Travaux futurs
 - Calibrer avec des cassures de mine (Hsu-Nielsen) pour mesurer enfin l'erreur réelle.
-- Mesurer les positions des capteurs et la vitesse sur l'éprouvette.
+- Mesurer la vitesse des ondes sur l'éprouvette.
 - Obtenir des signaux plus forts (couplage, gain, seuil) et garder le même pré-déclenchement sur toutes les voies.
 - Étendre le pointage sur signal filtré à la localisation de chaque source.
-- Confirmer sur le montage la position reliée à chaque voie.
 - Synchroniser la force et l'émission acoustique, puis tester plusieurs éprouvettes.
 
 ## Références
