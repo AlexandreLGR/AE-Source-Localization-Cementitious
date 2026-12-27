@@ -4,7 +4,7 @@
 
 # Localiser les sources d'émission acoustique dans un composite cimentaire (TDOA)
 
-**Localisation 3D de sources d'émission acoustique dans une éprouvette cimentaire en flexion : un essai réel jusqu'à la rupture, écouté par 6 capteurs.** Sur 1175 sources localisées, les 188 plus fiables se placent autour de x = 11,6 cm, à environ 1 cm de la fissure observée (10,3 à 10,8 cm), et s'en rapprochent en fin d'essai. L'écart qui reste est systématique : la position exacte des capteurs et les retards de voie en sont les causes les plus probables. Une démo publique en 2D reprend la chaîne de traitement sur des données simulées.
+**Localisation 3D de sources d'émission acoustique dans une éprouvette cimentaire en flexion : un essai réel jusqu'à la rupture, écouté par 6 capteurs.** Sur 1175 sources localisées, 188 passent les critères de qualité, avec une médiane en x à 11,6 cm. Des essais de contrôle montrent que cette position n'est pas fiable : des temps d'arrivée tirés au hasard donnent presque la même répartition. L'essai ne localise donc pas la fissure. Il montre en revanche où la méthode s'arrête, et pourquoi. Une démo publique en 2D reprend la chaîne de traitement sur des données simulées.
 
 ![Démo 2D : sources réelles, positions estimées et ellipses d'incertitude à 95 %](demo/demo_2d.png)
 
@@ -15,7 +15,7 @@
 |---|---|
 | Problème | Retrouver d'où partent les ondes dans une éprouvette à base de ciment, à partir de leurs différences de temps d'arrivée |
 | Méthode | Regroupement des hits, correction des retards de voie, multilatération 3D, incertitude et classe de qualité par source |
-| Résultat principal | 188 sources de classes A et B, médiane en x à 11,6 cm, pour une fissure entre 10,3 et 10,8 cm |
+| Résultat principal | 188 sources de classes A et B, mais leurs positions ne se distinguent pas de celles obtenues avec des temps au hasard : la fissure n'est pas localisée |
 | Ce que la démo démontre | Retards et vitesse retrouvés à partir des seuls événements, erreur médiane divisée par deux, incertitudes vérifiées (96 % des sources dans leur ellipse à 95 %), effet du placement des capteurs chiffré |
 | Compétences mobilisées | Émission acoustique, analyse du signal, propagation en milieu hétérogène, problèmes inverses, quantification des incertitudes |
 
@@ -79,9 +79,31 @@ La suite ne s'appuie que sur les 188 sources de classes A et B, soit 16 % du tot
 | Moitié centrale des sources | 10,8 à 12,4 cm | 10,8 à 13,4 cm |
 | Sources à moins de 1 cm du milieu de la fissure | 78 sur 188 (41 %) | 32 % |
 
-**Ces 188 sources suffisent-elles à voir la fissure ?** Non. Elles situent la zone endommagée à 1 ou 2 cm près, avec un décalage d'environ 1 cm vers la droite. Elles ne permettent ni de dessiner la fissure, ni de la distinguer du milieu de la poutre (x = 10 cm), où la flexion est maximale.
+## Ces positions veulent-elles dire quelque chose ?
+Deux essais de contrôle répondent à la question : pas encore.
 
-Au fil de l'essai, l'activité se rapproche de la fissure :
+**Des temps d'arrivée au hasard.** Les temps sont tirés capteur par capteur parmi les retards mesurés sur ce capteur, puis passent par le même calcul.
+
+| Sources A et B | Essai | Temps au hasard (5 tirages) |
+|---|---|---|
+| Nombre | 188 | 67 à 77 |
+| Médiane en x | 11,6 cm | 11,3 à 11,9 cm |
+| À moins de 1 cm du milieu de la fissure | 41 % | 33 à 60 % |
+
+L'essai garde bien plus de sources que le hasard : les événements sont donc cohérents en temps. Leurs positions, en revanche, ressemblent à celles obtenues avec des nombres tirés au hasard : elles reflètent surtout l'emplacement des capteurs.
+
+**Un capteur caché.** La source est localisée avec les cinq autres capteurs, puis le temps d'arrivée caché est prédit (133 événements vus par 6 capteurs, non utilisés pour la calibration).
+
+| Méthode | Erreur de prédiction médiane |
+|---|---|
+| Localisation 3D | 4,4 µs |
+| Sans localisation (un décalage fixe par capteur) | 4,0 µs |
+
+Calculer une position ne prédit pas mieux les données que de supposer toutes les sources au même endroit.
+
+**Cela ne prouve pas que les positions soient fausses.** En simulation, des sources réparties sur ±5 mm le long de la poutre et datées avec 4 µs de bruit se comportent de la même façon, alors qu'avec 0,5 µs de bruit la localisation se détache nettement. La limite rencontrée ici est la datation des signaux faibles : 61 % des hits dépassent le seuil de moins de 6 dB. Sur un même hit, l'écart entre le franchissement du seuil et le pointage sur la forme d'onde (AIC) va de +12 µs pour les signaux faibles à -3 µs pour les forts, soit plusieurs centimètres de trajet.
+
+Au fil de l'essai, les positions calculées se rapprochent de la fissure :
 
 | Sources A et B | Médiane en x | À moins de 1 cm du milieu de la fissure |
 |---|---|---|
@@ -89,10 +111,12 @@ Au fil de l'essai, l'activité se rapproche de la fissure :
 | Deuxième tiers | 11,7 cm | 37 % |
 | Dernier tiers | 11,2 cm | 61 % |
 
+Un ordre tiré au hasard ne produit pas un tel glissement (moins d'une chance sur 1000). Sa cause n'est pas établie : les signaux s'affaiblissent aussi au cours de l'essai, et la date d'une arrivée dépend de sa force. Il ne faut pas y voir la preuve que la fissure est détectée.
+
 ## Précision
 Faute de source à position connue, l'erreur réelle n'a pas été mesurée. Ce qui suit est une incertitude calculée.
 
-Pour chacune des 188 sources, la position est recalculée 150 fois en faisant varier deux entrées : les temps d'arrivée, d'un écart-type égal au résidu de la source (2 µs au minimum), et la vitesse, tirée entre 3200 et 3900 m/s, les deux valeurs obtenues avec ces réglages. La dispersion obtenue donne l'incertitude.
+Pour chacune des 188 sources, la position est recalculée 150 fois en faisant varier deux entrées : les temps d'arrivée, d'un écart-type égal au résidu de la source (2 µs au minimum), et la vitesse, tirée entre 3200 et 3900 m/s, les deux valeurs obtenues avec ces réglages. La dispersion obtenue donne l'incertitude. Elle mesure la stabilité de chaque calcul, pas sa proximité avec la réalité, et elle est optimiste : le bruit supposé est souvent bien plus faible que les erreurs de datation décrites plus haut.
 
 | Direction | Écart-type médian |
 |---|---|
@@ -105,16 +129,17 @@ Pour chacune des 188 sources, la position est recalculée 150 fois en faisant va
 - **La géométrie et les retards comptent bien plus.** Un calcul antérieur, avec une ancienne disposition des capteurs abandonnée depuis, une fenêtre de regroupement plus longue et d'autres retards, gardait 47 sources A et B (avec des règles de classe moins strictes), de médiane 10,2 cm. L'écart est de 1,4 cm, et le tableau ci-dessus n'en tient pas compte.
 
 ## Validation
-Le décalage d'environ 1 cm avec la fissure dépasse l'incertitude statistique de la médiane (± 0,2 cm) : il est donc systématique. La position des capteurs et les retards de voie en sont les causes les plus probables.
+Les résultats ne sont **pas validés**. La médiane est à environ 1 cm de la fissure observée, mais des temps tirés au hasard donnent des médianes de 11,3 à 11,9 cm : ni l'accord ni l'écart ne peuvent être interprétés. La distance à la fissure est d'ailleurs un repère imparfait, car des sources peuvent être émises hors de celle-ci (frottements aux appuis, écrasement sous la charge, microfissuration alentour).
 
-Le calcul antérieur tombait plus près de la fissure, mais sa disposition des capteurs n'est plus celle retenue. Le préférer pour cette raison reviendrait à supposer le résultat. Seule une source à position connue permettrait de mesurer l'erreur réelle. Les résultats sont donc **cohérents** avec la fissure à 1 ou 2 cm près, sans la confirmer. Ce n'est pas non plus une validation indépendante : les seuils des classes ont été réglés sur cette même éprouvette, dont la fissure était connue.
+Le calcul antérieur tombait plus près de la fissure, mais sa disposition des capteurs n'est plus celle retenue. Le préférer pour cette raison reviendrait à supposer le résultat. Seule une source à position connue permettrait de mesurer l'erreur réelle. La fissure ne serait pas non plus un contrôle indépendant : les seuils des classes ont été réglés sur cette même éprouvette.
 
 ## Limites
 - Une seule éprouvette, donc aucune statistique.
-- Des temps tirés au hasard, capteur par capteur, donneraient encore environ 70 sources de classe A ou B, contre 188 sur l'essai. Une partie des sources retenues peut donc être fortuite.
+- Les positions ne se distinguent pas du hasard (voir plus haut). Les classes de qualité mesurent la cohérence interne, pas l'exactitude.
+- Beaucoup de signaux sont faibles, et leur datation est la principale limite identifiée.
 - 84 % des sources sont classées douteuses, et 72 % sont plaquées contre une face de l'éprouvette (aucune de classe A ou B).
 - La hauteur n'est pas déterminée, à cause de l'emplacement des capteurs.
-- Les positions retenues pour les capteurs n'ont pas toutes été remesurées sur l'éprouvette. C'est la première source d'erreur identifiée.
+- Les positions retenues pour les capteurs n'ont pas toutes été remesurées sur l'éprouvette. Les données ne permettent pas non plus de confirmer cette disposition : d'autres attributions des positions aux voies expliquent les temps aussi bien, voire mieux.
 - La courbe de force n'est pas synchronisée avec l'émission acoustique.
 
 ## Ce que ce projet ne fait pas
@@ -140,7 +165,7 @@ Sur 600 événements simulés avec 2 µs de bruit, l'erreur médiane est de 6 mm
 Trois études simulées complètent la démo :
 
 - **Où placer les capteurs ?** Avec 2 µs de bruit, l'erreur attendue est de 5 mm si les capteurs entourent la plaque, et de 22 mm si les mêmes capteurs sont alignés sur un bord. La carte se calcule avant l'essai.
-- **Et si leur position est fausse ?** Avec 2 cm d'erreur par coordonnée, l'erreur médiane passe de 6 à 14 mm. Surtout, seules 73 % des sources restent dans leur ellipse à 95 % : l'incertitude calculée devient trop optimiste. C'est la limite rencontrée sur l'essai réel.
+- **Et si leur position est fausse ?** Avec 2 cm d'erreur par coordonnée, l'erreur médiane passe de 6 à 14 mm. Surtout, seules 73 % des sources restent dans leur ellipse à 95 % : l'incertitude calculée devient trop optimiste. L'incertitude calculée sur l'essai réel est elle aussi optimiste, surtout à cause de la datation des signaux faibles.
 - **Comment dater une onde ?** Sur des salves simulées, le critère AIC se trompe de 2 µs en médiane, contre 6 µs pour un seuil fixe.
 
 ![Démo 2D : erreur attendue selon le placement des capteurs](demo/demo_2d_error_map.png)
@@ -150,6 +175,7 @@ Ces chiffres décrivent la démo, pas la précision du travail de recherche.
 ## Travaux futurs
 - Calibrer avec des cassures de mine (Hsu-Nielsen) pour mesurer enfin l'erreur réelle.
 - Mesurer les positions des capteurs et la vitesse sur l'éprouvette.
+- Obtenir des signaux plus forts (couplage, gain, seuil) et garder le même pré-déclenchement sur toutes les voies.
 - Repointer les arrivées sur les formes d'onde.
 - Synchroniser la force et l'émission acoustique, puis tester plusieurs éprouvettes.
 
