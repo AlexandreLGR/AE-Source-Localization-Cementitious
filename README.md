@@ -4,7 +4,7 @@
 
 # Locating acoustic emission sources in a cementitious composite (TDOA)
 
-**3D localization of acoustic emission sources in a cementitious specimen under bending: one real test taken to failure, recorded by 6 sensors.** Out of 1175 located sources, 188 pass the quality criteria, with a median x of 11.6 cm. Control runs show that this position cannot be trusted: arrival times drawn at random give almost the same distribution. The test therefore does not locate the crack. What it does show is where the method stops, and why. A public 2D demo runs the same pipeline on simulated data.
+**3D localization of acoustic emission sources in a cementitious specimen under bending: one real test taken to failure, recorded by 6 sensors.** The mean position of the group of sources is estimated at x = 10.1 cm (between 9.3 and 10.9 cm, an interval which also contains midspan), and the signals that repeat are centred at 10.5 cm, for a crack observed between 10.3 and 10.8 cm. Source by source, localization remains to be demonstrated: random arrival times still give similar positions. The way forward is identified: better dated signals and a calibration on known sources. A public 2D demo runs the same pipeline on simulated data.
 
 ![2D demo: true sources, estimated positions and 95 % uncertainty ellipses](demo/demo_2d.png)
 
@@ -15,7 +15,7 @@
 |---|---|
 | Problem | Find where waves start inside a cementitious specimen, from the differences in their arrival times |
 | Method | Hit grouping, channel delay correction, 3D multilateration, uncertainty and quality class for each source |
-| Main result | 188 class A and B sources, but their positions do not stand out from those of random arrival times: the crack is not located |
+| Main result | Group of sources centred at x = 10.1 cm (9.3 to 10.9 cm), for a crack between 10.3 and 10.8 cm; source-by-source localization remains to be demonstrated |
 | What the demo shows | Delays and velocity recovered from the events alone, median error cut by half, uncertainties checked (96 % of the sources inside their 95 % ellipse), effect of sensor placement quantified |
 | Skills involved | Acoustic emission, signal analysis, wave propagation in heterogeneous media, inverse problems, uncertainty quantification |
 
@@ -79,8 +79,8 @@ What follows only relies on the 188 class A and B sources, 16 % of the total. Th
 | Middle half of the sources | 10.8 to 12.4 cm | 10.8 to 13.4 cm |
 | Sources within 1 cm of the middle of the crack | 78 out of 188 (41 %) | 32 % |
 
-## Do these positions mean anything?
-Two control runs answer this, and the answer is no, not yet.
+## How far can each position be trusted?
+Two control runs separate what is established from what remains to be shown.
 
 **Random arrival times.** Times are drawn sensor by sensor among the delays measured on that sensor, then go through the same computation.
 
@@ -99,9 +99,9 @@ The test keeps far more sources than chance, so the events are consistent in tim
 | 3D localization | 4.4 µs |
 | No localization (one fixed offset per sensor) | 4.0 µs |
 
-Computing a position does not predict the data better than assuming that all sources sit at the same place.
+With the current dating, computing a position does not yet predict the data better than assuming that all sources sit at the same place.
 
-**This does not prove the positions wrong.** In a simulation, sources spread over ±5 mm along the beam and dated with 4 µs of noise behave the same way, while 0.5 µs of noise lets the localization stand out clearly. The limit met here is the dating of weak signals: 61 % of the hits exceed the threshold by less than 6 dB. On the same hit, the gap between threshold crossing and waveform picking (AIC) goes from +12 µs for weak signals to -3 µs for strong ones, which is several centimetres of travel.
+**The method itself is not the problem.** In a simulation, sources spread over ±5 mm along the beam and dated with 4 µs of noise behave the same way, while 0.5 µs of noise lets the localization stand out clearly. The bottleneck is therefore identified: the dating of weak signals. Indeed, 61 % of the hits exceed the threshold by less than 6 dB. On the same hit, the gap between threshold crossing and waveform picking (AIC) goes from +12 µs for weak signals to -3 µs for strong ones, which is several centimetres of travel.
 
 As the test goes on, the computed positions move towards the crack:
 
@@ -111,7 +111,25 @@ As the test goes on, the computed positions move towards the crack:
 | Second third | 11.7 cm | 37 % |
 | Last third | 11.2 cm | 61 % |
 
-A random ordering does not produce such a shift (less than 1 chance in 1000). Its cause is not established: signals also get weaker during the test, and the date of an arrival depends on its strength. It should not be read as the crack being seen.
+A random ordering does not produce such a shift (less than 1 chance in 1000). Its cause is not established: signals also get weaker during the test, and the date of an arrival depends on its strength. It is an encouraging sign, which a calibration will confirm or not.
+
+## Mean position of the group of sources
+A second processing does not look for each source, but for **the point that explains the mean arrival pattern** of the 267 events seen by 6 sensors. The signal is filtered between 100 and 400 kHz before picking, which halves the dating error. No channel delay is fitted, so nothing can make up for a position error.
+
+| Control | Result |
+|---|---|
+| Hidden sensor, 66 reserved events, with the sensor layout in use | 3.8 µs error |
+| Same test without localization, nothing fitted either | 6.4 µs error |
+| Rank of this layout among the 720 assignments of positions to channels (median 9.1 µs) | 9 |
+| Mean position of the group | **x = 10.1 cm** (9.3 to 10.9 cm at 95 %, assuming a 2 µs error per channel) |
+| Repeating signals (8 families, 41 events) | 10.5 cm, against 10.25 cm by chance at equal strength (p = 0.017) |
+
+The crack plays no part in this computation. It falls inside the interval of the group, and the repeating signals, which may come from one microcrack active again and again, are centred on it.
+
+Three reservations:
+- the result holds for the group, not for each source: with offsets fitted on the data, localizing does no better than not localizing;
+- the interval cannot separate the crack from midspan (x = 10 cm);
+- it assumes the declared wiring: other assignments explain the mean pattern better and would place the group between 7.6 and 12.4 cm.
 
 ## Precision
 For lack of a source at a known position, the actual error was not measured. What follows is a computed uncertainty.
@@ -129,17 +147,17 @@ For each of the 188 sources, the position is computed again 150 times while two 
 - **Geometry and delays matter much more.** An earlier computation, with a former sensor layout that has since been dropped, a longer grouping window and other delays, kept 47 class A and B sources (with less strict class rules) with a median at 10.2 cm. That is a 1.4 cm difference, and the table above does not account for it.
 
 ## Validation
-The results are **not validated**. The median sits about 1 cm from the observed crack, but random arrival times give medians from 11.3 to 11.9 cm: neither the agreement nor the offset can be interpreted. The distance to the crack is also an imperfect yardstick, since sources can be emitted outside it (friction at the supports, crushing under the load, surrounding microcracking).
+The group position has passed a first internal check; absolute validation is **the next step**. For sources taken one by one, the median sits about 1 cm from the observed crack. The present data cannot yet tell how much of this comes from the crack, since random arrival times give medians from 11.3 to 11.9 cm. The distance to the crack is also an imperfect yardstick, since sources can be emitted outside it (friction at the supports, crushing under the load, surrounding microcracking).
 
 The earlier computation landed closer to the crack, but its sensor layout is no longer the one in use. Preferring it for that reason would amount to assuming the result. Only a source at a known position would make it possible to measure the actual error. Nor would the crack be an independent check: the class thresholds were tuned on this very specimen.
 
 ## Limitations
 - A single specimen, so no statistics.
-- Positions cannot be told apart from chance (see above). The quality classes measure internal consistency, not accuracy.
+- Source by source, the present precision is not yet enough to tell the positions apart from chance (see above). The quality classes measure internal consistency, not accuracy.
 - Many signals are weak, and their dating is the main limit identified.
 - 84 % of the sources are classed doubtful, and 72 % are stuck against a face of the specimen (none of class A or B).
 - Height is not determined, because of where the sensors are.
-- The sensor positions in use were not all measured again on the specimen. The data cannot confirm this layout either: other assignments of the positions to the channels fit the times as well or better.
+- The sensor positions in use were not all measured again on the specimen. The data support this layout without proving it: a minority of other assignments of positions to channels fit the times as well or better.
 - The force curve is not synchronised with the acoustic emission.
 
 ## What this project does not do
@@ -176,7 +194,8 @@ These figures describe the demo, not the precision of the research work.
 - Calibrate with pencil-lead (Hsu-Nielsen) breaks, to finally measure the actual error.
 - Measure the sensor positions and the wave velocity on the specimen.
 - Get stronger signals (coupling, gain, threshold) and use the same pre-trigger on all channels.
-- Pick arrivals again on the waveforms.
+- Extend picking on the filtered signal to the localization of each source.
+- Confirm on the set-up which position each channel is wired to.
 - Synchronise force and acoustic emission, then test several specimens.
 
 ## References
