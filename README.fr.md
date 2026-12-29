@@ -4,7 +4,7 @@
 
 # Localiser les sources d'émission acoustique dans un composite cimentaire (TDOA)
 
-**Localisation 3D de sources d'émission acoustique dans une éprouvette cimentaire en flexion : un essai réel jusqu'à la rupture, écouté par 6 capteurs.** La position moyenne du groupe de sources est estimée à x = 10,1 cm (entre 9,3 et 10,9 cm, un intervalle qui contient aussi le milieu de la poutre), et les signaux qui se répètent sont centrés à 10,5 cm, pour une fissure observée entre 10,3 et 10,8 cm. Source par source, la localisation reste à démontrer : des temps tirés au hasard donnent encore des positions voisines. La voie est identifiée : des signaux mieux datés et une calibration sur des sources connues. Une démo publique en 2D reprend la chaîne de traitement sur des données simulées.
+**Localisation 3D de sources d'émission acoustique dans une éprouvette cimentaire en flexion : un essai réel jusqu'à la rupture, écouté par 6 capteurs.** La position moyenne du groupe de sources est estimée à x = 10,1 cm (entre 9,3 et 10,9 cm, un intervalle qui contient aussi le milieu de la poutre), et les signaux qui se répètent sont centrés à 10,5 cm, pour une fissure observée entre 9,6 et 11,2 cm. Source par source, la localisation reste à démontrer : des temps tirés au hasard donnent encore des positions voisines. La voie est identifiée : des signaux mieux datés et une calibration sur des sources connues. Une démo publique en 2D reprend la chaîne de traitement sur des données simulées.
 
 ![Démo 2D : sources réelles, positions estimées et ellipses d'incertitude à 95 %](demo/demo_2d.png)
 
@@ -15,7 +15,7 @@
 |---|---|
 | Problème | Retrouver d'où partent les ondes dans une éprouvette à base de ciment, à partir de leurs différences de temps d'arrivée |
 | Méthode | Regroupement des hits, correction des retards de voie, multilatération 3D, incertitude et classe de qualité par source |
-| Résultat principal | Groupe de sources centré à x = 10,1 cm (9,3 à 10,9 cm), pour une fissure entre 10,3 et 10,8 cm ; la localisation source par source reste à démontrer |
+| Résultat principal | Groupe de sources centré à x = 10,1 cm (9,3 à 10,9 cm), pour une fissure entre 9,6 et 11,2 cm ; la localisation source par source reste à démontrer |
 | Ce que la démo démontre | Retards et vitesse retrouvés à partir des seuls événements, erreur médiane divisée par deux, incertitudes vérifiées (96 % des sources dans leur ellipse à 95 %), effet du placement des capteurs chiffré |
 | Compétences mobilisées | Émission acoustique, analyse du signal, propagation en milieu hétérogène, problèmes inverses, quantification des incertitudes |
 
@@ -77,7 +77,9 @@ La suite ne s'appuie que sur les 188 sources de classes A et B, soit 16 % du tot
 |---|---|---|
 | Médiane | 11,6 cm | 12,0 cm |
 | Moitié centrale des sources | 10,8 à 12,4 cm | 10,8 à 13,4 cm |
-| Sources à moins de 1 cm du milieu de la fissure | 78 sur 188 (41 %) | 32 % |
+| Sources à moins de 1 cm du milieu de la fissure | 59 sur 188 (31 %) | 26 % |
+
+La position de la fissure a été mesurée à nouveau sur des photos des quatre grandes faces (9,6 à 11,2 cm, milieu à x = 10,2 cm). Par rapport à la lecture précédente, le repère s'éloigne des sources prises une par une.
 
 ## Jusqu'où se fier à chaque position ?
 Deux essais de contrôle font la part entre ce qui est acquis et ce qui reste à démontrer.
@@ -88,7 +90,7 @@ Deux essais de contrôle font la part entre ce qui est acquis et ce qui reste à
 |---|---|---|
 | Nombre | 188 | 67 à 77 |
 | Médiane en x | 11,6 cm | 11,3 à 11,9 cm |
-| À moins de 1 cm du milieu de la fissure | 41 % | 33 à 60 % |
+| À moins de 1 cm du milieu de la fissure | 31 % | 22 à 43 % |
 
 L'essai garde bien plus de sources que le hasard : les événements sont donc cohérents en temps. Leurs positions, en revanche, ressemblent à celles obtenues avec des nombres tirés au hasard : elles reflètent surtout l'emplacement des capteurs.
 
@@ -107,9 +109,9 @@ Au fil de l'essai, les positions calculées se rapprochent de la fissure :
 
 | Sources A et B | Médiane en x | À moins de 1 cm du milieu de la fissure |
 |---|---|---|
-| Premier tiers | 12,1 cm | 27 % |
-| Deuxième tiers | 11,7 cm | 37 % |
-| Dernier tiers | 11,2 cm | 61 % |
+| Premier tiers | 12,1 cm | 17 % |
+| Deuxième tiers | 11,7 cm | 33 % |
+| Dernier tiers | 11,2 cm | 44 % |
 
 Un ordre tiré au hasard ne produit pas un tel glissement (moins d'une chance sur 1000). Sa cause n'est pas établie : les signaux s'affaiblissent aussi au cours de l'essai, et la date d'une arrivée dépend de sa force. C'est un indice encourageant, qu'une calibration permettra de confirmer ou non.
 
@@ -124,7 +126,7 @@ Un second traitement ne cherche pas chaque source, mais **le point qui explique 
 | Position moyenne du groupe | **x = 10,1 cm** (9,3 à 10,9 cm à 95 %, avec 2 µs d'erreur supposée par voie) |
 | Signaux répétés (8 familles, 41 événements) | 10,5 cm, contre 10,25 cm au hasard à force égale (p = 0,017) |
 
-La fissure n'intervient nulle part dans ce calcul. Elle tombe dans l'intervalle du groupe, et les signaux répétés, qui peuvent correspondre à une même microfissure qui rejoue, sont centrés dessus.
+La fissure n'intervient nulle part dans ce calcul. Elle tombe dans l'intervalle du groupe, tout comme les signaux répétés, qui peuvent correspondre à une même microfissure qui rejoue.
 
 La disposition des capteurs et le câblage des voies sont validés. Deux réserves :
 - le résultat vaut pour le groupe, pas pour chaque source : avec des décalages ajustés sur les données, localiser ne fait pas mieux que ne pas localiser ;
@@ -148,7 +150,7 @@ Pour chacune des 188 sources, la position est recalculée 150 fois en faisant va
 - **La géométrie et les retards comptent bien plus.** Un calcul antérieur, avec une ancienne disposition des capteurs abandonnée depuis, une fenêtre de regroupement plus longue et d'autres retards, gardait 47 sources A et B (avec des règles de classe moins strictes), de médiane 10,2 cm. L'écart est de 1,4 cm, et le tableau ci-dessus n'en tient pas compte.
 
 ## Validation
-La position du groupe a passé un premier contrôle interne ; la validation absolue est **la prochaine étape**. Pour les sources prises une par une, la médiane est à environ 1 cm de la fissure observée. Les données actuelles ne permettent pas encore de dire quelle part de ce résultat vient de la fissure, puisque des temps tirés au hasard donnent des médianes de 11,3 à 11,9 cm. La distance à la fissure est d'ailleurs un repère imparfait, car des sources peuvent être émises hors de celle-ci (frottements aux appuis, écrasement sous la charge, microfissuration alentour).
+La position du groupe a passé un premier contrôle interne ; la validation absolue est **la prochaine étape**. Pour les sources prises une par une, la médiane est à environ 1,4 cm du milieu de la fissure observée. Les données actuelles ne permettent pas encore de dire quelle part de ce résultat vient de la fissure, puisque des temps tirés au hasard donnent des médianes de 11,3 à 11,9 cm. La distance à la fissure est d'ailleurs un repère imparfait, car des sources peuvent être émises hors de celle-ci (frottements aux appuis, écrasement sous la charge, microfissuration alentour).
 
 Le calcul antérieur tombait plus près de la fissure, mais sa disposition des capteurs n'est plus celle retenue. Le préférer pour cette raison reviendrait à supposer le résultat. Seule une source à position connue permettrait de mesurer l'erreur réelle. La fissure ne serait pas non plus un contrôle indépendant : les seuils des classes ont été réglés sur cette même éprouvette.
 

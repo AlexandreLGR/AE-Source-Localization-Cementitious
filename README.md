@@ -4,7 +4,7 @@
 
 # Locating acoustic emission sources in a cementitious composite (TDOA)
 
-**3D localization of acoustic emission sources in a cementitious specimen under bending: one real test taken to failure, recorded by 6 sensors.** The mean position of the group of sources is estimated at x = 10.1 cm (between 9.3 and 10.9 cm, an interval which also contains midspan), and the signals that repeat are centred at 10.5 cm, for a crack observed between 10.3 and 10.8 cm. Source by source, localization remains to be demonstrated: random arrival times still give similar positions. The way forward is identified: better dated signals and a calibration on known sources. A public 2D demo runs the same pipeline on simulated data.
+**3D localization of acoustic emission sources in a cementitious specimen under bending: one real test taken to failure, recorded by 6 sensors.** The mean position of the group of sources is estimated at x = 10.1 cm (between 9.3 and 10.9 cm, an interval which also contains midspan), and the signals that repeat are centred at 10.5 cm, for a crack observed between 9.6 and 11.2 cm. Source by source, localization remains to be demonstrated: random arrival times still give similar positions. The way forward is identified: better dated signals and a calibration on known sources. A public 2D demo runs the same pipeline on simulated data.
 
 ![2D demo: true sources, estimated positions and 95 % uncertainty ellipses](demo/demo_2d.png)
 
@@ -15,7 +15,7 @@
 |---|---|
 | Problem | Find where waves start inside a cementitious specimen, from the differences in their arrival times |
 | Method | Hit grouping, channel delay correction, 3D multilateration, uncertainty and quality class for each source |
-| Main result | Group of sources centred at x = 10.1 cm (9.3 to 10.9 cm), for a crack between 10.3 and 10.8 cm; source-by-source localization remains to be demonstrated |
+| Main result | Group of sources centred at x = 10.1 cm (9.3 to 10.9 cm), for a crack between 9.6 and 11.2 cm; source-by-source localization remains to be demonstrated |
 | What the demo shows | Delays and velocity recovered from the events alone, median error cut by half, uncertainties checked (96 % of the sources inside their 95 % ellipse), effect of sensor placement quantified |
 | Skills involved | Acoustic emission, signal analysis, wave propagation in heterogeneous media, inverse problems, uncertainty quantification |
 
@@ -77,7 +77,9 @@ What follows only relies on the 188 class A and B sources, 16 % of the total. Th
 |---|---|---|
 | Median | 11.6 cm | 12.0 cm |
 | Middle half of the sources | 10.8 to 12.4 cm | 10.8 to 13.4 cm |
-| Sources within 1 cm of the middle of the crack | 78 out of 188 (41 %) | 32 % |
+| Sources within 1 cm of the middle of the crack | 59 out of 188 (31 %) | 26 % |
+
+The crack position was measured again on photographs of the four long faces (9.6 to 11.2 cm, middle at x = 10.2 cm). Compared with the earlier reading, this moves the reference away from the individual sources.
 
 ## How far can each position be trusted?
 Two control runs separate what is established from what remains to be shown.
@@ -88,7 +90,7 @@ Two control runs separate what is established from what remains to be shown.
 |---|---|---|
 | Number | 188 | 67 to 77 |
 | Median x | 11.6 cm | 11.3 to 11.9 cm |
-| Within 1 cm of the middle of the crack | 41 % | 33 to 60 % |
+| Within 1 cm of the middle of the crack | 31 % | 22 to 43 % |
 
 The test keeps far more sources than chance, so the events are consistent in time. Their positions, however, look like those obtained from random numbers: they mostly reflect where the sensors are.
 
@@ -107,9 +109,9 @@ As the test goes on, the computed positions move towards the crack:
 
 | Class A and B sources | Median x | Within 1 cm of the middle of the crack |
 |---|---|---|
-| First third | 12.1 cm | 27 % |
-| Second third | 11.7 cm | 37 % |
-| Last third | 11.2 cm | 61 % |
+| First third | 12.1 cm | 17 % |
+| Second third | 11.7 cm | 33 % |
+| Last third | 11.2 cm | 44 % |
 
 A random ordering does not produce such a shift (less than 1 chance in 1000). Its cause is not established: signals also get weaker during the test, and the date of an arrival depends on its strength. It is an encouraging sign, which a calibration will confirm or not.
 
@@ -124,7 +126,7 @@ A second processing does not look for each source, but for **the point that expl
 | Mean position of the group | **x = 10.1 cm** (9.3 to 10.9 cm at 95 %, assuming a 2 µs error per channel) |
 | Repeating signals (8 families, 41 events) | 10.5 cm, against 10.25 cm by chance at equal strength (p = 0.017) |
 
-The crack plays no part in this computation. It falls inside the interval of the group, and the repeating signals, which may come from one microcrack active again and again, are centred on it.
+The crack plays no part in this computation. It falls inside the interval of the group, as do the repeating signals, which may come from one microcrack active again and again.
 
 The sensor layout and the channel wiring are validated. Two reservations:
 - the result holds for the group, not for each source: with offsets fitted on the data, localizing does no better than not localizing;
@@ -148,7 +150,7 @@ For each of the 188 sources, the position is computed again 150 times while two 
 - **Geometry and delays matter much more.** An earlier computation, with a former sensor layout that has since been dropped, a longer grouping window and other delays, kept 47 class A and B sources (with less strict class rules) with a median at 10.2 cm. That is a 1.4 cm difference, and the table above does not account for it.
 
 ## Validation
-The group position has passed a first internal check; absolute validation is **the next step**. For sources taken one by one, the median sits about 1 cm from the observed crack. The present data cannot yet tell how much of this comes from the crack, since random arrival times give medians from 11.3 to 11.9 cm. The distance to the crack is also an imperfect yardstick, since sources can be emitted outside it (friction at the supports, crushing under the load, surrounding microcracking).
+The group position has passed a first internal check; absolute validation is **the next step**. For sources taken one by one, the median sits about 1.4 cm from the middle of the observed crack. The present data cannot yet tell how much of this comes from the crack, since random arrival times give medians from 11.3 to 11.9 cm. The distance to the crack is also an imperfect yardstick, since sources can be emitted outside it (friction at the supports, crushing under the load, surrounding microcracking).
 
 The earlier computation landed closer to the crack, but its sensor layout is no longer the one in use. Preferring it for that reason would amount to assuming the result. Only a source at a known position would make it possible to measure the actual error. Nor would the crack be an independent check: the class thresholds were tuned on this very specimen.
 
